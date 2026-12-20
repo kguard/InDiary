@@ -27,7 +27,7 @@
 | OS 버전 | |
 | 측정 대상 앱 | Play 스토어에서 설치한 InDiary. `adb shell dumpsys package com.kguard.indiary`에서 대상 사용자에 설치되어 있고 versionCode가 5(versionName 1.1.2)인지 확인. 다르면 3절 첫머리의 대체 빌드를 쓴다 |
 | 대상 사용자 ID | 측정 전용 기기면 0, 보조 사용자 프로필이면 `adb shell pm list users`에 나온 그 프로필의 ID(3.0) |
-| 빌드 머신 | (맥 모델, 메모리, JDK 버전) |
+| 빌드 머신 | Mac14,2 (Apple M2), 메모리 16GB, macOS 27.3 (26C62), Gradle 실행 JDK: Microsoft OpenJDK 21.0.10 (Gradle 8.13은 JDK 25에서 실행되지 않아 21로 고정) |
 | 테스트 데이터 | dataset-v1 (아래 3.0절의 스크립트로 자동 입력, 실제 개수 기록) |
 | 기기 조건 | 충전 상태, 발열 상태, 기타 앱 종료 여부 |
 
@@ -95,6 +95,26 @@
 - 변경 대상 파일과 시나리오 파일(`docs/ai-automation/metrics/build.scenarios`)을 고정해 저장소에 보관한다. 대상 파일을 바꾸면 결과는 별도 기준선으로 기록한다.
 - Gradle 빌드 캐시와 configuration cache 사용 여부를 측정 조건에 기록한다.
 - 빌드 시간은 같은 빌드 머신에서 잰 값끼리만 비교한다(`plan.md` 6.4). 이후 비교 측정도 2절에 기록한 맥에서 한다. 빌드 머신이 바뀌면 기준 커밋을 새 머신에서 다시 측정해 별도 기준선으로 추가한다.
+
+#### 워밍업 10회 측정 (2026-12-20 추가, 별도 기준선)
+
+위 표의 절차(워밍업 2회, `scenario_id` `…-v1`)는 그대로 두고, 같은 시나리오 4개를 워밍업 10회 + 측정 10회로 측정하는 절차를 별도 기준선으로 추가한다.
+
+- 추가 이유: 워밍업 2회 측정에서 Incremental 2종과 No-op의 값이 측정 회차마다 계속 줄었다(앞 5회 대비 뒤 5회 중앙값 8~19% 감소). 데몬·JVM·캐시의 워밍업이 끝나기 전에 측정이 시작된 것으로 추정하며, 원인은 확정하지 않았다.
+- 워밍업 2회 기록은 정해진 절차대로 측정한 값이므로 측정 오류로 보지 않고 그대로 보존한다.
+- 시나리오 파일: `docs/ai-automation/metrics/build-warmup10.scenarios`. `build.scenarios`와 시나리오 내용은 같고 워밍업 횟수만 다르다. 기록의 `scenario_id`는 `…-v2`로 구분한다.
+- 실행:
+  1. `docs/ai-automation/metrics/measure-build-time.sh docs/ai-automation/metrics/baseline-v1.1.2/raw-warmup10-run1 docs/ai-automation/metrics/build-warmup10.scenarios`
+  2. `python3 docs/ai-automation/metrics/make-records.py docs/ai-automation/metrics/baseline-v1.1.2 --raw-dir docs/ai-automation/metrics/baseline-v1.1.2/raw-warmup10-run1 --scenario-version v2`
+- 측정 환경 기록:
+  - 전원 연결 여부와 발열 상태: 측정 스크립트가 측정 전후의 `pmset -g batt`, `pmset -g therm` 출력을 환경 기록에 남긴다. 빌드 머신이 팬 없는 MacBook Air(M2, 2022)라 발열에 따른 성능 변화를 확인해야 한다.
+  - 다른 앱 종료 여부: 측정자가 4절 비고에 적는다.
+- 이상 징후 확인: 시나리오마다 ① 측정 앞 5회와 뒤 5회의 중앙값 변화율, ② 측정 10회 전체의 변동계수(표준편차 ÷ 평균)를 계산한다.
+  - 초기 확인 기준은 ① 5% 이하, ② 10% 이하다. 검증된 기준이 아닌 초기 운영값이며, 합격 조건이 아니라 확인이 필요한지를 정하는 기준이다.
+  - 기준을 넘으면 원본 측정값과 측정 환경을 분석하고, 필요하면 같은 조건으로 추가 측정한다.
+  - 측정 결과를 통과시키려고 기준을 바꾸지 않는다. 기준 조정은 반복 측정 결과가 쌓인 뒤 근거와 함께 한다.
+- 추가 측정: 실행마다 결과 폴더를 따로 두고(`raw-warmup10-run2`, …), 모든 실행을 JSON으로 기록한다(`make-records.py`의 `--seq`를 올린다). 결과가 좋은 실행만 남기지 않는다.
+- 비교 기준선 채택: 사용자가 결과를 확인하고 정한다. 채택한 실행과 그 이유를 4절 비고에 적는다. 채택 전까지 빌드 시간의 비교 기준선은 정해지지 않은 상태로 둔다.
 
 ### 3.2 앱 크기
 
@@ -176,12 +196,20 @@
 
 | 지표 | 단위 | 상태 | 중앙값 | 평균 | 표준편차 | 반복 | 원본 파일 | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| Clean build | s | | | | | | | |
-| Incremental build (비 ABI) | s | | | | | | | |
-| Incremental build (ABI) | s | | | | | | | |
-| No-op build | s | | | | | | | |
-| APK 크기 | MB | | | | | | | 서명 전 |
-| AAB 크기 | MB | | | | | | | 서명 전 |
+| Clean build | s | measured | 14.03 | 14.25 | 1.10 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-clean-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon |
+| Incremental build (비 ABI) | s | measured | 2.11 | 2.19 | 0.38 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-incremental-non_abi-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 2.94→1.85s |
+| Incremental build (ABI) | s | measured | 2.72 | 2.84 | 0.35 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-incremental-abi-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 3.71→2.76s. 표기 정정: 표준편차 0.36 → 0.35(JSON 354.7ms 기준), 2026-12-20 |
+| No-op build | s | measured | 0.94 | 0.97 | 0.15 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-noop-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 1.30→0.83s |
+| APK 크기 | MB | measured | 5.415 | 5.415 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-20-app-size-apk-001.json` | 서명 전 `app-release-unsigned.apk`, 5,414,539 bytes(MB=10⁶ bytes). 3회 SHA-256 동일(결정적) |
+| AAB 크기 | MB | measured | 6.495 | 6.495 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-20-app-size-aab-001.json` | 서명 전 `app-release.aab`, 6,495,318 bytes. 크기는 3회 동일하나 SHA-256은 매번 다름(비결정적, 원인 미확인) |
+| Clean build (워밍업 10) | s | measured | 10.81 | 10.95 | 0.25 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-clean-001.json` | 워밍업 10회 측정 run1(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run1/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 실행 중(다른 앱 종료 여부). 이상 징후 확인: 앞5→뒤5 중앙값 −0.1%, 변동계수 2.3%(기준 이내). 비교 기준선 채택 전 → **2026-12-20 빌드 시간 비교 기준선으로 채택**(사용자 결정, 3.1). 채택 이유: 워밍업 10회 실행(run1·run2) 중 실행 안 변동계수가 가장 낮음(run1 2.3%, run2 11.1%). 측정 오차: run1과 run2의 중앙값 차이(14%)보다 작은 변화는 측정 오차로 봄 |
+| Incremental build (비 ABI, 워밍업 10) | s | measured | 1.77 | 1.76 | 0.10 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-incremental-non_abi-001.json` | 워밍업 10회 측정 run1(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run1/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 실행 중(다른 앱 종료 여부). 이상 징후 확인: 앞5→뒤5 중앙값 −8.4%(기준 5% 초과), 변동계수 5.7%. 워밍업 10회 동안에도 감소가 이어짐(3.14→1.93s), 측정 1→10회차 1.89→1.66s. 비교 기준선 채택 전 → **2026-12-20 빌드 시간 비교 기준선으로 채택**(사용자 결정, 3.1). 채택 이유: 4개 시나리오를 한 실행 단위로 보아 실행 안 변동계수가 가장 낮은 run1을 채택. 이 시나리오만 보면 run2의 변동계수가 조금 낮음(run1 5.7%, run2 4.9%). 비 ABI는 수렴이 느림: 워밍업 10회 뒤에도 감소가 이어져 두 실행 모두 앞5→뒤5 기준(5%)을 넘음(run1 −8.4%, run2 −5.2%). 측정 오차: run1과 run2의 중앙값 차이(1%)보다 작은 변화는 측정 오차로 봄 |
+| Incremental build (ABI, 워밍업 10) | s | measured | 2.38 | 2.38 | 0.07 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-incremental-abi-001.json` | 워밍업 10회 측정 run1(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run1/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 실행 중(다른 앱 종료 여부). 이상 징후 확인: 앞5→뒤5 중앙값 −3.5%, 변동계수 3.1%(기준 이내). 비교 기준선 채택 전 → **2026-12-20 빌드 시간 비교 기준선으로 채택**(사용자 결정, 3.1). 채택 이유: 워밍업 10회 실행(run1·run2) 중 실행 안 변동계수가 가장 낮음(run1 3.1%, run2 4.7%). 측정 오차: run1과 run2의 중앙값 차이(6%)보다 작은 변화는 측정 오차로 봄 |
+| No-op build (워밍업 10) | s | measured | 0.81 | 0.80 | 0.05 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-noop-001.json` | 워밍업 10회 측정 run1(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run1/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 실행 중(다른 앱 종료 여부). 이상 징후 확인: 앞5→뒤5 중앙값 −5.2%(기준 5% 초과), 변동계수 5.7%. 측정값 0.74~0.88s 범위에서 오르내림. 비교 기준선 채택 전 → **2026-12-20 빌드 시간 비교 기준선으로 채택**(사용자 결정, 3.1). 채택 이유: 워밍업 10회 실행(run1·run2) 중 실행 안 변동계수가 가장 낮음(run1 5.7%, run2 17.7%). 측정 오차: run1과 run2의 중앙값 차이(7%)보다 작은 변화는 측정 오차로 봄 |
+| Clean build (워밍업 10, run2) | s | measured | 12.31 | 12.34 | 1.37 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-clean-002.json` | 워밍업 10회 측정 run2(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run2/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 종료(측정 전 프로세스 없음 확인), 그 밖의 앱은 확인하지 않음. 이상 징후 확인: 앞5→뒤5 중앙값 −4.1%, 변동계수 11.1%(기준 10% 초과). 측정값 10.93~14.82s, 워밍업 4회차 21.96s 등 워밍업 구간도 불규칙. 비교 기준선 채택 전 |
+| Incremental build (비 ABI, 워밍업 10, run2) | s | measured | 1.80 | 1.81 | 0.09 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-incremental-non_abi-002.json` | 워밍업 10회 측정 run2(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run2/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 종료(측정 전 프로세스 없음 확인), 그 밖의 앱은 확인하지 않음. 이상 징후 확인: 앞5→뒤5 중앙값 −5.2%(기준 5% 초과), 변동계수 4.9%. 비교 기준선 채택 전 |
+| Incremental build (ABI, 워밍업 10, run2) | s | measured | 2.53 | 2.55 | 0.12 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-incremental-abi-002.json` | 워밍업 10회 측정 run2(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run2/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 종료(측정 전 프로세스 없음 확인), 그 밖의 앱은 확인하지 않음. 이상 징후 확인: 앞5→뒤5 중앙값 +4.6%, 변동계수 4.7%(기준 이내). 비교 기준선 채택 전 |
+| No-op build (워밍업 10, run2) | s | measured | 0.87 | 0.92 | 0.16 | 워밍업 10 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-20-build-noop-002.json` | 워밍업 10회 측정 run2(3.1, `scenario_id` …-v2, 원본 `raw-warmup10-run2/`). Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 전원 연결, 측정 전후 발열·성능 경고 없음(`pmset`). Android Studio 종료(측정 전 프로세스 없음 확인), 그 밖의 앱은 확인하지 않음. 이상 징후 확인: 앞5→뒤5 중앙값 −17.8%(기준 5% 초과), 변동계수 17.7%(기준 10% 초과). 측정 5회차 1.32s(나머지 0.72~1.01s). 비교 기준선 채택 전 |
 | Cold Start | ms | not_measured | | | | | | 6단계 Macrobenchmark 도입 때 기준 커밋 측정. 그 전 adb 측정은 선택(3절) |
 | Hot Start | ms | not_measured | | | | | | 6단계 Macrobenchmark 도입 때 기준 커밋 측정. 그 전 adb 측정은 선택(3절). Hot·Warm은 실행 유형 간접 확인(3.3) |
 | Warm Start | ms | not_measured | | | | | | 6단계 Macrobenchmark 도입 때 기준 커밋 측정. 그 전 adb 측정은 선택(3절). Hot·Warm은 실행 유형 간접 확인(3.3) |
@@ -200,3 +228,8 @@
 2. 다시 측정한 기록을 새 `measurement_id`로 추가하고, `supersedes`에 기존 `measurement_id`를 적는다.
 3. 4절 표의 기존 행은 그대로 두고 "정정됨(새 `measurement_id`)"을 표시한 뒤, 정정한 값을 새 행으로 추가한다.
 4. 정정 내용을 `plan.md` 7절 원칙에 따라 문서화 기록에 남긴다.
+
+표기 오류는 위 절차 대신 다음처럼 정정한다. 원본 측정 기록(JSON)이 맞고, 4절 표에 옮겨 적은 값(반올림, 단위 환산, 옮겨 적기)만 틀린 경우다.
+
+- 4절 표의 해당 값을 고치고, 같은 행 비고에 "표기 정정: 이전 값 → 새 값(근거), 날짜"를 남긴다.
+- 원본 측정 기록(JSON)은 바꾸지 않는다.

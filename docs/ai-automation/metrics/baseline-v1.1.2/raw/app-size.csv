@@ -1,0 +1,7 @@
+run,artifact,file,bytes,sha256
+1,apk,app/build/outputs/apk/release/app-release-unsigned.apk,5414539,e935c464e40e616b3d9c1646d21158a8782cf16b9c89cd8b7edb9b06045ca5c2
+1,aab,app/build/outputs/bundle/release/app-release.aab,6495318,cb071655b045c345d28277da36e586c578c4715e6fb384dd7418b6051879b8d7
+2,apk,app/build/outputs/apk/release/app-release-unsigned.apk,5414539,e935c464e40e616b3d9c1646d21158a8782cf16b9c89cd8b7edb9b06045ca5c2
+2,aab,app/build/outputs/bundle/release/app-release.aab,6495318,0bf1590043a4f57a67e81a5cd73d277f756394788a719e44c8ce83818fa4141e
+3,apk,app/build/outputs/apk/release/app-release-unsigned.apk,5414539,e935c464e40e616b3d9c1646d21158a8782cf16b9c89cd8b7edb9b06045ca5c2
+3,aab,app/build/outputs/bundle/release/app-release.aab,6495318,793012c1f6c1d6fb47b256b9b6c2bf14580009bf297cb1f856827a0027883247

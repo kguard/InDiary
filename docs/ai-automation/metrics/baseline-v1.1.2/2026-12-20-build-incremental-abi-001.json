@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "measurement_id": "2026-12-20-build-incremental-abi-001",
+  "metric_id": "build.incremental.abi",
+  "unit": "ms",
+  "direction": "lower_is_better",
+  "status": "measured",
+  "baseline_kind": "initial",
+  "scenario_id": "build-incremental-abi-v2",
+  "runner_id": "local-mac01",
+  "version": {
+    "name": "1.1.2",
+    "code": 5,
+    "pr": null,
+    "commit": "850c3f86b0c886792c6679ab00d1124b103e721c"
+  },
+  "environment": {
+    "device": "Mac14,2 (Apple M2, 16GB)",
+    "os": "macOS 27.3 (26C62)",
+    "build_type": "debug",
+    "test_data": null
+  },
+  "conditions": {
+    "tool": "gradle-profiler --benchmark, build-warmup10.scenarios:incremental_abi (apply-abi-change-to MemoryMainViewModel.kt 후 assembleDebug)",
+    "tool_version": "Gradle Profiler version 0.26.0; Gradle 8.13; JDK 21.0.10+7-LTS (Microsoft)",
+    "warmup": 10,
+    "iterations": 10,
+    "cache_state": "warm daemon(gradle-profiler가 반복 간 재사용), 별도 Gradle user home",
+    "build_cache": "unset (false)",
+    "configuration_cache": "unset (false)",
+    "parallel": "unset (false)",
+    "gradle_jvmargs": "-Xmx2048m -Dfile.encoding=UTF-8",
+    "checkout": "기준 커밋의 별도 git worktree",
+    "power_before": "Now drawing from 'AC Power'",
+    "thermal_before": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded",
+    "power_after": "Now drawing from 'AC Power'",
+    "thermal_after": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded"
+  },
+  "raw_values": [
+    2400.55,
+    2529.69,
+    2424.37,
+    2358.25,
+    2411.08,
+    2415.37,
+    2351.92,
+    2326.14,
+    2255.09,
+    2319.24
+  ],
+  "stats": {
+    "mean": 2379.17,
+    "median": 2379.4,
+    "stddev": 74.88,
+    "stddev_kind": "sample"
+  },
+  "comparison": {
+    "vs_previous": null,
+    "vs_initial": null,
+    "vs_target": null
+  },
+  "change": {
+    "files": [],
+    "feature": "",
+    "purpose": "0단계 최초 기준선"
+  },
+  "measured_at": "2026-12-20T10:08:46Z"
+}

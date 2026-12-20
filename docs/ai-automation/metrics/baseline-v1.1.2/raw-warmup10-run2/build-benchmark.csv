@@ -1,0 +1,24 @@
+scenario,Clean build (clean -> assembleDebug),Incremental build (non-ABI change),Incremental build (ABI change),No-op build
+version,Gradle 8.13,Gradle 8.13,Gradle 8.13,Gradle 8.13
+tasks,assembleDebug,assembleDebug,assembleDebug,assembleDebug
+value,total execution time,total execution time,total execution time,total execution time
+warm-up build #1,29770.87,17291.82,16688.09,16458.00
+warm-up build #2,19109.25,3709.19,4053.47,1471.82
+warm-up build #3,16749.35,3053.32,3526.00,2132.73
+warm-up build #4,21960.10,2816.27,3329.78,1129.68
+warm-up build #5,19754.90,2490.50,3491.33,1063.41
+warm-up build #6,17509.45,2241.39,2922.91,880.68
+warm-up build #7,14440.23,2211.23,2937.93,902.58
+warm-up build #8,14794.45,2232.00,2874.15,942.01
+warm-up build #9,16690.80,1857.07,2535.43,1113.32
+warm-up build #10,15101.97,1823.75,2542.98,864.97
+measured build #1,14816.76,1995.77,2517.19,1014.39
+measured build #2,12807.03,1800.06,2539.02,860.96
+measured build #3,14378.89,1846.76,2422.31,955.05
+measured build #4,10931.95,1844.06,2486.16,1000.81
+measured build #5,11399.39,1794.98,2569.56,1316.85
+measured build #6,12278.64,1747.78,2487.58,877.64
+measured build #7,12456.09,1716.14,2633.49,855.93
+measured build #8,12337.83,1757.11,2769.41,819.08
+measured build #9,11047.50,1904.25,2687.97,822.97
+measured build #10,10953.24,1717.85,2373.42,722.39

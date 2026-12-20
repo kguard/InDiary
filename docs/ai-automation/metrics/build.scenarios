@@ -1,0 +1,46 @@
+# gradle-profiler 시나리오 (00-baseline.md 3.1)
+#
+# - 이 파일과 변경 대상 파일은 고정한다. 바꾸면 결과는 별도 기준선으로 기록한다.
+# - 경로는 --project-dir(측정 대상 checkout) 기준 상대 경로다.
+# - 빌드 캐시·configuration cache는 여기서 강제하지 않는다. 프로젝트 설정 그대로 측정하고,
+#   실제 상태는 make-records.py가 gradle.properties에서 읽어 측정 기록에 남긴다.
+# - 실행: measure-build-time.sh
+
+default-scenarios = ["clean_build", "incremental_non_abi", "incremental_abi", "no_op"]
+
+# Clean: 매 반복 전에 clean(측정 제외)을 실행하고 assembleDebug만 잰다.
+clean_build {
+  title = "Clean build (clean -> assembleDebug)"
+  tasks = ["assembleDebug"]
+  cleanup-tasks = ["clean"]
+  warm-ups = 2
+  iterations = 10
+}
+
+# Incremental(비 ABI): 메서드 본문 등 공개 시그니처가 아닌 부분만 바꾼다.
+# 의존 모듈(feature:person, app)은 재컴파일이 필요 없어야 한다.
+incremental_non_abi {
+  title = "Incremental build (non-ABI change)"
+  tasks = ["assembleDebug"]
+  apply-non-abi-change-to = "feature/memory/src/main/kotlin/com/kguard/indiary/feature/memory/viewmodel/MemoryMainViewModel.kt"
+  warm-ups = 2
+  iterations = 10
+}
+
+# Incremental(ABI): 공개 메서드를 추가해 클래스의 공개 인터페이스를 바꾼다.
+# 이 클래스를 쓰는 의존 모듈도 다시 컴파일된다.
+incremental_abi {
+  title = "Incremental build (ABI change)"
+  tasks = ["assembleDebug"]
+  apply-abi-change-to = "feature/memory/src/main/kotlin/com/kguard/indiary/feature/memory/viewmodel/MemoryMainViewModel.kt"
+  warm-ups = 2
+  iterations = 10
+}
+
+# No-op: 변경 없이 다시 빌드. 모든 태스크가 UP-TO-DATE여야 한다.
+no_op {
+  title = "No-op build"
+  tasks = ["assembleDebug"]
+  warm-ups = 2
+  iterations = 10
+}

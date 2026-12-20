@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "measurement_id": "2026-12-20-app-size-aab-001",
+  "metric_id": "app.size.aab",
+  "unit": "bytes",
+  "direction": "lower_is_better",
+  "status": "measured",
+  "baseline_kind": "initial",
+  "scenario_id": "size-aab-v1",
+  "runner_id": "local-mac01",
+  "version": {
+    "name": "1.1.2",
+    "code": 5,
+    "pr": null,
+    "commit": "850c3f86b0c886792c6679ab00d1124b103e721c"
+  },
+  "environment": {
+    "device": "Mac14,2 (Apple M2, 16GB)",
+    "os": "macOS 27.3 (26C62)",
+    "build_type": "release",
+    "test_data": null
+  },
+  "conditions": {
+    "tool": "./gradlew clean bundleRelease 결과 app-release.aab, stat -f %z",
+    "tool_version": "JDK 21.0.10+7-LTS (Microsoft)",
+    "warmup": 0,
+    "iterations": 3,
+    "cache_state": "매 반복 clean 후 빌드, 빌드 캐시 미사용(프로젝트 설정)",
+    "signing": "서명 전(저장소에 서명 설정 없음). Play 스토어에서 사용자가 받는 크기와 다름",
+    "sha256": [
+      "0bf1590043a4f57a67e81a5cd73d277f756394788a719e44c8ce83818fa4141e",
+      "793012c1f6c1d6fb47b256b9b6c2bf14580009bf297cb1f856827a0027883247",
+      "cb071655b045c345d28277da36e586c578c4715e6fb384dd7418b6051879b8d7"
+    ],
+    "deterministic": false,
+    "checkout": "기준 커밋의 별도 git worktree"
+  },
+  "raw_values": [
+    6495318,
+    6495318,
+    6495318
+  ],
+  "stats": {
+    "mean": 6495318,
+    "median": 6495318,
+    "stddev": 0.0,
+    "stddev_kind": "sample"
+  },
+  "comparison": {
+    "vs_previous": null,
+    "vs_initial": null,
+    "vs_target": null
+  },
+  "change": {
+    "files": [],
+    "feature": "",
+    "purpose": "0단계 최초 기준선"
+  },
+  "measured_at": "2026-12-20T02:26:13Z"
+}

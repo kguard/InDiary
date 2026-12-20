@@ -1,0 +1,21 @@
+{
+  "machine_model": "Mac14,2",
+  "cpu": "Apple M2",
+  "memory_gb": 16,
+  "os": "macOS 27.3 (26C62)",
+  "jdk": "21.0.10+7-LTS (Microsoft)",
+  "commit": "850c3f86b0c886792c6679ab00d1124b103e721c",
+  "started_at": "2026-12-20T10:01:17Z",
+  "finished_at": "2026-12-20T10:08:46Z",
+  "gradle_profiler_version": "Gradle Profiler version 0.26.0",
+  "gradle_version": "8.13",
+  "org.gradle.caching": "unset (false)",
+  "org.gradle.configuration-cache": "unset (false)",
+  "org.gradle.parallel": "unset (false)",
+  "org.gradle.jvmargs": "-Xmx2048m -Dfile.encoding=UTF-8",
+  "scenario_file": "build-warmup10.scenarios",
+  "power_before": "Now drawing from 'AC Power'",
+  "thermal_before": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded",
+  "power_after": "Now drawing from 'AC Power'",
+  "thermal_after": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded"
+}

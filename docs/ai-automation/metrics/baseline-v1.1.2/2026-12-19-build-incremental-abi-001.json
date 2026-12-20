@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "measurement_id": "2026-12-19-build-incremental-abi-001",
+  "metric_id": "build.incremental.abi",
+  "unit": "ms",
+  "direction": "lower_is_better",
+  "status": "measured",
+  "baseline_kind": "initial",
+  "scenario_id": "build-incremental-abi-v1",
+  "runner_id": "local-mac01",
+  "version": {
+    "name": "1.1.2",
+    "code": 5,
+    "pr": null,
+    "commit": "850c3f86b0c886792c6679ab00d1124b103e721c"
+  },
+  "environment": {
+    "device": "Mac14,2 (Apple M2, 16GB)",
+    "os": "macOS 27.3 (26C62)",
+    "build_type": "debug",
+    "test_data": null
+  },
+  "conditions": {
+    "tool": "gradle-profiler --benchmark, build.scenarios:incremental_abi (apply-abi-change-to MemoryMainViewModel.kt 후 assembleDebug)",
+    "tool_version": "Gradle Profiler version 0.26.0; Gradle 8.13; JDK 21.0.10+7-LTS (Microsoft)",
+    "warmup": 2,
+    "iterations": 10,
+    "cache_state": "warm daemon(gradle-profiler가 반복 간 재사용), 별도 Gradle user home",
+    "build_cache": "unset (false)",
+    "configuration_cache": "unset (false)",
+    "parallel": "unset (false)",
+    "gradle_jvmargs": "-Xmx2048m -Dfile.encoding=UTF-8",
+    "checkout": "기준 커밋의 별도 git worktree"
+  },
+  "raw_values": [
+    3713.04,
+    3158.16,
+    2832.18,
+    2656.25,
+    2816.66,
+    2598.32,
+    2573.8,
+    2570.84,
+    2677.1,
+    2759.69
+  ],
+  "stats": {
+    "mean": 2835.6,
+    "median": 2718.39,
+    "stddev": 354.7,
+    "stddev_kind": "sample"
+  },
+  "comparison": {
+    "vs_previous": null,
+    "vs_initial": null,
+    "vs_target": null
+  },
+  "change": {
+    "files": [],
+    "feature": "",
+    "purpose": "0단계 최초 기준선"
+  },
+  "measured_at": "2026-12-19T16:33:50Z"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "measurement_id": "2026-12-20-app-size-apk-001",
+  "metric_id": "app.size.apk",
+  "unit": "bytes",
+  "direction": "lower_is_better",
+  "status": "measured",
+  "baseline_kind": "initial",
+  "scenario_id": "size-apk-v1",
+  "runner_id": "local-mac01",
+  "version": {
+    "name": "1.1.2",
+    "code": 5,
+    "pr": null,
+    "commit": "850c3f86b0c886792c6679ab00d1124b103e721c"
+  },
+  "environment": {
+    "device": "Mac14,2 (Apple M2, 16GB)",
+    "os": "macOS 27.3 (26C62)",
+    "build_type": "release",
+    "test_data": null
+  },
+  "conditions": {
+    "tool": "./gradlew clean assembleRelease 결과 app-release-unsigned.apk, stat -f %z",
+    "tool_version": "JDK 21.0.10+7-LTS (Microsoft)",
+    "warmup": 0,
+    "iterations": 3,
+    "cache_state": "매 반복 clean 후 빌드, 빌드 캐시 미사용(프로젝트 설정)",
+    "signing": "서명 전(저장소에 서명 설정 없음). Play 스토어에서 사용자가 받는 크기와 다름",
+    "sha256": [
+      "e935c464e40e616b3d9c1646d21158a8782cf16b9c89cd8b7edb9b06045ca5c2"
+    ],
+    "deterministic": true,
+    "checkout": "기준 커밋의 별도 git worktree"
+  },
+  "raw_values": [
+    5414539,
+    5414539,
+    5414539
+  ],
+  "stats": {
+    "mean": 5414539,
+    "median": 5414539,
+    "stddev": 0.0,
+    "stddev_kind": "sample"
+  },
+  "comparison": {
+    "vs_previous": null,
+    "vs_initial": null,
+    "vs_target": null
+  },
+  "change": {
+    "files": [],
+    "feature": "",
+    "purpose": "0단계 최초 기준선"
+  },
+  "measured_at": "2026-12-20T02:26:13Z"
+}

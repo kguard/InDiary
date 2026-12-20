@@ -1,0 +1,16 @@
+scenario,Clean build (clean -> assembleDebug),Incremental build (non-ABI change),Incremental build (ABI change),No-op build
+version,Gradle 8.13,Gradle 8.13,Gradle 8.13,Gradle 8.13
+tasks,assembleDebug,assembleDebug,assembleDebug,assembleDebug
+value,total execution time,total execution time,total execution time,total execution time
+warm-up build #1,179085.34,18525.94,16847.04,16797.65
+warm-up build #2,16519.86,3658.81,4250.36,1584.70
+measured build #1,15326.49,2939.01,3713.04,1298.28
+measured build #2,14601.31,2622.04,3158.16,1151.64
+measured build #3,15407.33,2343.90,2832.18,1003.83
+measured build #4,13596.75,2315.23,2656.25,923.01
+measured build #5,13215.94,2164.42,2816.66,945.27
+measured build #6,13534.33,2047.38,2598.32,928.04
+measured build #7,13427.32,1906.21,2573.80,807.32
+measured build #8,16095.24,1769.12,2570.84,948.83
+measured build #9,14469.30,1889.41,2677.10,875.07
+measured build #10,12794.89,1851.88,2759.69,829.41
