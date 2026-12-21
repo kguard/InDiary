@@ -1,6 +1,6 @@
 # InDiary AI 자동화 적용
 
-공통 원칙은 `plan.md`를 따르고, 이 문서에는 InDiary에 적용하는 값(도구, 명령, 모듈, 기준 커밋, 개발자 확인 항목, 단계별 작업, 진행 상황)만 둔다.
+공통 원칙은 `plan.md`를 따르고, 이 문서에는 InDiary에 적용하는 값(프로젝트 개요, 도구와 명령, 측정 도구, 병렬 개발 설정, GitHub 기능 사용 가능 여부, skill 목록, 개발자 확인 항목, 단계별 작업, 진행 상황)만 둔다.
 
 - 변경 규칙: 8절 진행 상황은 워크플로 코드가 검증된 작업 결과를 근거로 갱신한다. 워크플로가 생기기 전(0~1단계)에는 대화형 세션에서 사용자 확인을 받고 갱신한다. 그 밖의 절은 사용자의 명시적 승인 후 변경한다(`plan.md` 7.1).
 
@@ -15,8 +15,8 @@
 | 프레임워크 | 안드로이드 (Kotlin, Jetpack Compose) |
 | 기준 버전 | 1.1.2 (versionCode 5), Google Play 출시 버전 |
 | 기준 커밋 | `850c3f86b0c886792c6679ab00d1124b103e721c` |
-| 기준 태그 | `baseline-v1.1.2` (생성 전, 사용자 확인 후 생성) |
-| 빌드 환경 | AGP 8.11.1, Kotlin 2.1.20, Gradle 8.13, minSdk 29, targetSdk 36 |
+| 기준 태그 | `baseline-v1.1.2`(`850c3f8`) |
+| 빌드 환경 | AGP 8.11.1, Kotlin 2.1.20, Gradle 8.13, minSdk 29, compileSdk 36, targetSdk 36 |
 | 모듈 | 11개: `app`, `core:{common, data, database, designsystem, domain, model, network, ui}`, `feature:{memory, person}`. 컨벤션 플러그인 8개(`build-logic`) |
 
 상세 현황은 `00-project-analysis.md`를 따른다.
@@ -165,7 +165,7 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 - 지금 debug 빌드는 운영 앱과 applicationId(`com.kguard.indiary`)가 같고 서명 키가 다르다. 그래서 Play 스토어 버전이 설치된 기기에는 설치되지 않는다. 설치하려고 기존 앱을 지우면 기기의 InDiary 기록이 모두 사라진다.
 - 1단계에서 debug 빌드에 `applicationIdSuffix`를 추가해 운영 앱과 함께 설치되게 한다. 그 전까지 검토용 빌드는 InDiary가 설치되어 있지 않은 기기, 또는 기존 앱을 지워도 되는 기기에만 설치한다. 패키지 서명은 기기의 모든 사용자에게 같이 적용되므로, 보조 사용자 프로필로는 피할 수 없다.
 
-코드 리뷰 항목은 1단계에서 `AGENTS.md`의 개발 규칙과 함께 정한다.
+코드 리뷰 항목은 1단계에서 개발 규칙과 함께 정한다.
 
 ---
 
