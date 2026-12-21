@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/docs/ai-automation/plan.md)",
+      "Edit(/docs/ai-automation/project.md)",
+      "Edit(/docs/ai-automation/00-project-analysis.md)",
+      "Edit(/docs/ai-automation/00-baseline.md)",
+      "Edit(/docs/ai-automation/skills.md)",
+      "Edit(/docs/ai-automation/metrics/**)",
+      "Edit(/docs/adr/0001-feature-dependency-rule.md)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/settings.json)"
+    ]
+  }
+}

@@ -40,6 +40,27 @@
 | 운영 | 오류 수집 | Firebase Crashlytics (Firebase MCP 서버로 조회) | 도입 예정(7단계) |
 | 운영 | 기능 비활성화 | Firebase Remote Config | 도입 예정(7단계) |
 
+버전 관리 값(`plan.md` 4.11):
+
+| 항목 | InDiary 값 |
+|---|---|
+| 빌드 도구 | Gradle, AGP, Kotlin, KSP |
+| 플랫폼 버전 설정 | minSdk 29, compileSdk 36, targetSdk 36 |
+| 함께 올려야 하는 조합 | Kotlin과 KSP(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP와 Gradle(AGP가 최소 Gradle 버전을 요구함). Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 써서 함께 바뀜 |
+| 우회 금지 설정 | `tools:overrideLibrary`(라이브러리의 minSdk 요구로 생기는 매니페스트 병합 오류를 무시하는 설정) |
+
+기준 문서와 검사 설정 경로(`plan.md` 7.1):
+
+`plan.md` 7.1의 기준 문서와 검사 설정으로 다루는 InDiary 파일이다. `CLAUDE.md`는 `AGENTS.md`를 불러오는 파일이라 함께 다룬다. AI가 스스로 수정하지 않고, 사용자의 명시적 승인 후 변경한다. 모두 `.claude/settings.json`의 `ask` 규칙으로 보호한다.
+
+| 구분 | 경로 | 내용 |
+|---|---|---|
+| 에이전트 지침 | `AGENTS.md` | 모든 코딩 Agent가 따르는 지침 |
+| Claude Code 지침 진입점 | `CLAUDE.md` | `AGENTS.md` 가져오기 한 줄 |
+| Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙 |
+
+나머지 기준 문서(개발 규칙, 테스트 전략, 품질 기준, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
+
 ---
 
 ## 3. 측정 도구
@@ -165,7 +186,7 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 3. **품질 도구 도입**: Detekt, Konsist, 모듈 의존 검사, Kover를 추가한다. 기준 커밋을 별도 worktree에서 도구 설정만 적용해 측정하고 `00-baseline.md`에 추가한다(`00-baseline.md` 3.6).
 4. **공식 skill 검토·도입**: 5절 후보를 검토하고 필요한 것만 설치해 `skills.md`에 기록한다.
 5. **회귀 테스트**: ADR-0001로 바뀌는 화면(`PersonDetailScreen`, `MemoryMainScreen`)의 Robolectric Compose UI 테스트와 domain·data 단위 테스트를 작성한다. 리팩터링 전에 통과해야 한다.
-6. **사용하지 않는 설정 제거와 정리**: viewBinding, dataBinding, Safe Args 플러그인, navigation-fragment·ui, feature 컨벤션의 livedata를 하나씩 제거하며 빌드와 회귀 테스트 통과를 확인한다. `00-project-analysis.md` 6절의 나머지 1단계 항목(빈 `core:network`와 등록되지 않은 `core/core` 정리 여부 결정, `.gitignore`에 `.DS_Store` 추가, `READ_MEDIA_AUDIO` 사용처 확인)과 debug 빌드 `applicationIdSuffix` 추가(6절)도 이 단계에서 처리한다.
+6. **사용하지 않는 설정 제거와 정리**: viewBinding, dataBinding, Safe Args 플러그인, navigation-fragment·ui, feature 컨벤션의 livedata, `libs.versions.toml`에서 쓰지 않는 항목(`androidx.metrics`, `android-tools-common`)을 하나씩 제거하며 빌드와 회귀 테스트 통과를 확인한다. `00-project-analysis.md` 6절의 나머지 1단계 항목(빈 `core:network`와 등록되지 않은 `core/core` 정리 여부 결정, `.gitignore`에 `.DS_Store` 추가, `READ_MEDIA_AUDIO` 사용처 확인)과 debug 빌드 `applicationIdSuffix` 추가(6절)도 이 단계에서 처리한다.
 7. **ADR-0001 적용**: `MemoryMainScreen`의 목록 부분과 `MemoryDeleteDialog`를 `core:ui`로 옮기고 `feature:person` → `feature:memory` 의존을 제거한다. Konsist와 모듈 의존 검사로 규칙을 고정한다.
 8. **비교 측정**: 기준선에서 측정한 항목을 같은 절차로 측정해 비교하고 기록한다. 실기기 항목은 기준 커밋을 측정한 경우에만 비교한다. ADR-0001 변경 전후 빌드 시간과 테스트 결과 비교도 함께 기록한다.
 
