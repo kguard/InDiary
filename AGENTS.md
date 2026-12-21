@@ -70,13 +70,17 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
   ```bash
   export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
   ```
+  Claude Code의 Bash 도구처럼 명령 사이에 환경 변수가 유지되지 않는 환경에서는 Gradle 명령마다 앞에 `JAVA_HOME` 지정을 붙인다.
+  ```bash
+  JAVA_HOME="$(/usr/libexec/java_home -v 21)" sh ./gradlew assembleDebug
+  ```
 - `gradlew`는 저장소에 실행 권한 없이(100644) 커밋되어 있다. `./gradlew`가 권한 오류로 실패하면 `sh ./gradlew`로 실행한다. 파일 권한을 바꾸는 것은 빌드 설정 변경이므로 사용자 승인 없이 하지 않는다.
 - 빌드 캐시, configuration cache, 병렬 빌드는 켜져 있지 않다(`gradle.properties`). 데몬 힙은 `-Xmx2048m`이다.
 - 버전 관리 값(`project.md` 2절): 빌드 도구는 Gradle, AGP, Kotlin, KSP이고, 플랫폼 버전 설정은 minSdk 29, compileSdk 36, targetSdk 36이다. 이 값을 바꿔야 하면 의존성 규칙(`plan.md` 4.11)을 따른다. Kotlin과 KSP는 함께 바꿔야 하고(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP는 최소 Gradle 버전을 요구하며, Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 쓴다. 라이브러리의 minSdk 요구로 생기는 매니페스트 병합 오류는 `tools:overrideLibrary`로 우회하지 않는다.
 
 ### 7. 빌드·테스트 명령
 
-저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. 실제 실행 확인은 1단계 2번 작업에서 하므로, 그 전에는 결과를 보장하지 않는다.
+저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다.
 
 | 목적 | 명령 | 비고 |
 |---|---|---|

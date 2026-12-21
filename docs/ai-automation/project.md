@@ -208,5 +208,5 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 0 | 완료 | 문서 5개(`plan.md`, `project.md`, `00-project-analysis.md`, `00-baseline.md`, ADR-0001) 저장소 반영, 기준 태그 `baseline-v1.1.2`(`850c3f8`) 생성, 기기 없이 하는 기준선 측정 완료(빌드 시간은 워밍업 10회 run1 채택, 앱 크기). 실기기 항목은 6단계에서 기준 커밋 측정 |
-| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록 |
+| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐 |
 | 2~8 | 시작 전 | |
