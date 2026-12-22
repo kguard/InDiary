@@ -4,6 +4,7 @@
 - 날짜: 2026-12-22
 - 승인 근거: 2026-12-22 개발자 승인
 - 변경 규칙: 승인된 ADR의 결정 내용은 수정하지 않는다. 결정을 바꾸려면 새 ADR을 작성하고, 이 문서의 상태만 "대체됨(ADR 번호)"으로 바꾼다(`plan.md` 7.1)
+- 정정 내역: 2026-12-22 개발자 지시로 정정. Konsist 개념 설명과 "이 ADR에서 정하지 않은 것"에 `konsistTest` 소스 세트가 안드로이드에서 지원되지 않는다는 내용을 추가하고, 검토한 대안 표의 행 번호 참조("25행 참고")를 "Konsist 개념 설명 참고"로 바꿈. 결정 내용은 바꾸지 않음
 
 ## 배경
 
@@ -24,7 +25,7 @@
 
 - Kotlin용 구조 검사기다. 검사 규칙을 단위 테스트로 작성하고, 클래스 이름, 패키지 구조, 공개 범위, 어노테이션, 계층 간 의존을 검사할 수 있다.
 - 자체 Kotlin 컴파일러로 코드를 읽으므로 프로젝트의 Kotlin 버전과 맞출 필요가 없다. kotlin-stdlib 2.0.21 이상이 필요하고, 0.18.x는 Java 17이 필요하다. 호환성 페이지의 Kotlin 버전 설명과 호환표는 어느 Konsist 버전에 해당하는지 표시하지 않는다(문서 사이트의 예시 버전은 1.0.0-beta.1).
-- 모듈의 테스트 의존성(`testImplementation`)으로 추가한다. 테스트를 분리하려면 별도 `konsistTest` 소스 세트나 `konsistTest` 모듈에 둘 수 있다.
+- 모듈의 테스트 의존성(`testImplementation`)으로 추가한다. 테스트를 분리하려면 별도 `konsistTest` 소스 세트나 `konsistTest` 모듈에 둘 수 있다. 다만 `konsistTest` 소스 세트 방식은 안드로이드에서 지원되지 않는다. 안드로이드에서는 AGP가 새 소스 세트 추가를 허용하지 않아, 테스트를 완전히 분리하려면 새 모듈이 필요하다.
 
 ### 모듈 의존 검사: Gradle 검사 태스크
 
@@ -45,7 +46,7 @@
 | 정적 분석 | ktlint | Kotlin 린터이고 포매터가 들어 있으며 설정 없이 쓴다. README 주요 기능 목록에 코드 냄새나 복잡도 분석이 없다 | 제외. `plan.md` 6.1 코드 품질 지표의 복잡도를 재는 근거가 없음 |
 | 정적 분석 | Android Lint | Gradle `lint` 태스크로 실행하고 정확성, 보안, 성능, 사용성, 접근성, 국제화 문제를 검사한다. Kotlin 코드 냄새나 복잡도는 이 페이지에 없다 | Detekt를 대신하지 않음. Quality Gate에 함께 넣을지는 이 ADR에서 정하지 않음 |
 | 정적 분석 | Detekt 2.0.0 | alpha만 나와 있다 | 제외. `plan.md` 4.11의 사전 출시 버전 |
-| 아키텍처 규칙 검사 | ArchUnit | 컴파일된 Java 바이트코드를 읽어 검사한다. Kotlin으로 JUnit 테스트를 쓰는 방법은 있지만, Kotlin으로 컴파일한 바이트코드를 어떻게 분석하는지는 사용자 가이드에 없다 | 제외. Konsist는 Kotlin 2.1.x와 AGP 8 지원을 공식 호환표에 적어 두었음(25행 참고) |
+| 아키텍처 규칙 검사 | ArchUnit | 컴파일된 Java 바이트코드를 읽어 검사한다. Kotlin으로 JUnit 테스트를 쓰는 방법은 있지만, Kotlin으로 컴파일한 바이트코드를 어떻게 분석하는지는 사용자 가이드에 없다 | 제외. Konsist는 Kotlin 2.1.x와 AGP 8 지원을 공식 호환표에 적어 두었음(Konsist 개념 설명 참고) |
 | 아키텍처 규칙 검사 | Konsist 1.0.0-beta.1 | Maven Central의 최신 버전이지만 beta다 | 제외. `plan.md` 4.11의 사전 출시 버전 |
 | 모듈 의존 검사 | modules-graph-assert | `allowed`, `restricted` 규칙으로 모듈 간 의존을 검사하고 `check`에 포함된다 | 제외. 외부 플러그인 없이 Gradle 검사 태스크를 직접 작성하기로 한 2026-12-22 개발자 결정 |
 | 모듈 의존 검사 | dependency-analysis 플러그인 | 쓰지 않는 의존성, 직접 선언해야 할 전이 의존성, 잘못된 설정을 찾는다. 한 모듈이 다른 모듈에 의존하지 못하게 막는 규칙은 README에 없다(설정 상세는 위키에 있고, 위키는 확인하지 않았다) | 제외. ADR-0001의 검사 내용을 지원한다는 근거가 없음 |
@@ -67,7 +68,7 @@
 
 ## 이 ADR에서 정하지 않은 것
 
-- Konsist 테스트를 둘 위치(모듈의 테스트 소스 세트, `konsistTest` 소스 세트, `konsistTest` 모듈).
+- Konsist 테스트를 둘 위치(모듈의 테스트 소스 세트, `konsistTest` 모듈). `konsistTest` 소스 세트는 안드로이드에서 지원되지 않는다(Konsist 개념 설명 참고).
 - Detekt 기준선(baseline)을 쓸지와 검사 기준값.
 - Android Lint를 Quality Gate에 넣을지.
 - `plan.md` 6.1 코드 품질 지표의 중복률을 잴 도구. 확인한 Detekt 문서(1.23.8 소개)의 복잡도 보고서 항목(코드 줄 수, 순환 복잡도, 코드 냄새 수)에 중복률이 없다.
@@ -88,6 +89,7 @@
 - Detekt Gradle 플러그인 버전: https://repo1.maven.org/maven2/io/gitlab/arturbosch/detekt/detekt-gradle-plugin/maven-metadata.xml
 - Konsist 소개: https://docs.konsist.lemonappdev.com/
 - Konsist 의존성 추가: https://docs.konsist.lemonappdev.com/getting-started/getting-started/add-konsist-dependency.md
+- Konsist 테스트 분리: https://docs.konsist.lemonappdev.com/advanced/isolate-konsist-tests.md
 - Konsist 호환성: https://docs.konsist.lemonappdev.com/help/compatibility.md
 - Konsist 버전: https://repo1.maven.org/maven2/com/lemonappdev/konsist/maven-metadata.xml
 - Kover Gradle 플러그인: https://kotlin.github.io/kotlinx-kover/gradle-plugin/
