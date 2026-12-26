@@ -48,6 +48,7 @@ dependencies {
     implementation (libs.androidx.appcompat)
 
     testImplementation (libs.junit4)
+    testImplementation(libs.konsist)
     androidTestImplementation (libs.androidx.test.ext)
     androidTestImplementation (libs.androidx.test.espresso.core)
 

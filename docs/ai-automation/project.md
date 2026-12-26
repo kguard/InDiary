@@ -35,7 +35,7 @@
 | 판정 | Compose UI 테스트 | Robolectric + Compose UI Test | 도입 예정(1단계) |
 | 판정 | 정적 분석 | Detekt | 도입 예정(1단계) |
 | 판정 | 아키텍처 규칙 검사 | Konsist (계층·패키지 import 규칙) | 도입 예정(1단계) |
-| 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0002) | 도입 예정(1단계) |
+| 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0003) | 도입 예정(1단계) |
 | 판정 | 커버리지 | Kover | 도입 예정(1단계) |
 | 운영 | 오류 수집 | Firebase Crashlytics (Firebase MCP 서버로 조회) | 도입 예정(7단계) |
 | 운영 | 기능 비활성화 | Firebase Remote Config | 도입 예정(7단계) |

@@ -62,6 +62,10 @@ gradlePlugin{
             id = "kguard.android.library.compose"
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
+        register("quality") {
+            id = "kguard.quality"
+            implementationClass = "QualityConventionPlugin"
+        }
 
     }
 }
