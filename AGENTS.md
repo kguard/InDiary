@@ -81,7 +81,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 
 ### 7. 빌드·테스트 명령
 
-저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다.
+저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다. 정적 분석, 모듈 의존 검사, 커버리지 명령은 1단계 3번 작업에서 실행했다(결과는 ADR-0003).
 
 | 목적 | 명령 | 비고 |
 |---|---|---|
@@ -91,9 +91,13 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 | 단위 테스트(전체) | `sh ./gradlew testDebugUnitTest` | JUnit4, kotlin-test. core:model은 JVM 모듈이라 이 태스크가 없음. :core:model:test로 실행 |
 | 단위 테스트(모듈) | `sh ./gradlew :feature:memory:testDebugUnitTest` | 모듈 경로만 바꿔 사용 |
 | 계측 테스트 | `sh ./gradlew connectedDebugAndroidTest` | 연결된 기기·에뮬레이터 필요. 10절 확인 |
+| 정적 분석 | `sh ./gradlew detekt --continue` | Detekt. 지금은 기존 코드에서 발견된 문제 때문에 11개 모듈 모두 실패함 |
+| 모듈 의존 검사 | `sh ./gradlew checkFeatureDependencies` | 지금은 9절의 현재 예외 때문에 실패함 |
+| 커버리지 | `sh ./gradlew :koverXmlReport :koverLog` | Kover. 모듈을 합친 결과는 `build/reports/kover/report.xml` |
 
 - 지금 테스트는 Android Studio가 자동 생성한 예제 테스트(`ExampleUnitTest`, `ExampleInstrumentedTest`)뿐이다.
-- 정적 분석(Detekt), 아키텍처 규칙 검사(Konsist), 모듈 의존 검사, 커버리지(Kover), Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.
+- 아키텍처 규칙 검사(Konsist)는 `app`의 테스트 의존성으로 추가되어 있다. 규칙 테스트는 1단계 7번 작업에서 작성한다.
+- Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.
 - 빌드 시간·앱 크기 측정은 `docs/ai-automation/metrics/`의 스크립트로 한다(`00-baseline.md` 3.1, 3.2).
 
 Gradle 데몬 운영(`project.md` 4절):
@@ -118,7 +122,7 @@ Gradle 데몬 운영(`project.md` 4절):
 | `core:common` | 공통 유틸 |
 | `core:network` | 비어 있음(네트워크 기능 없음) |
 
-- 컨벤션 플러그인은 `build-logic/convention`에 있다(`kguard.android.application`, `kguard.android.library`, `kguard.android.feature` 등 8개).
+- 컨벤션 플러그인은 `build-logic/convention`에 있다(`kguard.android.application`, `kguard.android.library`, `kguard.android.feature` 등 9개).
 - `kguard.android.feature`는 모든 feature 모듈에 `core:model`, `core:ui`, `core:designsystem`, `core:data`, `core:common`, `core:domain`을 추가한다. 그래서 이 모듈들을 바꾸면 모든 feature에 영향을 준다(공통 모듈, `project.md` 4절).
 - Room 스키마 JSON은 `core/database/schemas/`에 커밋한다. DB 스키마 변경 작업은 한 번에 하나만 하고, 마이그레이션은 사람 승인 대상이다.
 

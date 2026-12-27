@@ -12,7 +12,12 @@
       "Edit(/docs/adr/0003-konsist-version-and-location.md)",
       "Edit(/AGENTS.md)",
       "Edit(/CLAUDE.md)",
-      "Edit(/.claude/settings.json)"
+      "Edit(/.claude/settings.json)",
+      "Edit(/build.gradle.kts)",
+      "Edit(/build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt)",
+      "Edit(/build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt)",
+      "Edit(/build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt)",
+      "Edit(/build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt)"
     ]
   }
 }

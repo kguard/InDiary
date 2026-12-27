@@ -17,7 +17,7 @@
 | 기준 커밋 | `850c3f86b0c886792c6679ab00d1124b103e721c` |
 | 기준 태그 | `baseline-v1.1.2`(`850c3f8`) |
 | 빌드 환경 | AGP 8.11.1, Kotlin 2.1.20, Gradle 8.13, minSdk 29, compileSdk 36, targetSdk 36 |
-| 모듈 | 11개: `app`, `core:{common, data, database, designsystem, domain, model, network, ui}`, `feature:{memory, person}`. 컨벤션 플러그인 8개(`build-logic`) |
+| 모듈 | 11개: `app`, `core:{common, data, database, designsystem, domain, model, network, ui}`, `feature:{memory, person}`. 컨벤션 플러그인 9개(`build-logic`) |
 
 상세 현황은 `00-project-analysis.md`를 따른다.
 
@@ -33,10 +33,10 @@
 | 작업 실행 | 배포 | Fastlane, Google Play Developer API | 도입 예정(7단계) |
 | 판정 | 단위 테스트 | JUnit4, kotlin-test | 사용 중(템플릿 테스트만 있음) |
 | 판정 | Compose UI 테스트 | Robolectric + Compose UI Test | 도입 예정(1단계) |
-| 판정 | 정적 분석 | Detekt | 도입 예정(1단계) |
-| 판정 | 아키텍처 규칙 검사 | Konsist (계층·패키지 import 규칙) | 도입 예정(1단계) |
-| 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0003) | 도입 예정(1단계) |
-| 판정 | 커버리지 | Kover | 도입 예정(1단계) |
+| 판정 | 정적 분석 | Detekt | 사용 중(검사 기준값 미정) |
+| 판정 | 아키텍처 규칙 검사 | Konsist (계층·패키지 import 규칙) | 의존성만 추가됨(규칙 테스트는 1단계 7번 작업) |
+| 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0003) | 사용 중(`checkFeatureDependencies`) |
+| 판정 | 커버리지 | Kover | 사용 중(커버리지 기준값 미정) |
 | 운영 | 오류 수집 | Firebase Crashlytics (Firebase MCP 서버로 조회) | 도입 예정(7단계) |
 | 운영 | 기능 비활성화 | Firebase Remote Config | 도입 예정(7단계) |
 
@@ -58,6 +58,11 @@
 | 에이전트 지침 | `AGENTS.md` | 모든 코딩 Agent가 따르는 지침 |
 | Claude Code 지침 진입점 | `CLAUDE.md` | `AGENTS.md` 가져오기 한 줄 |
 | Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙 |
+| 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기 |
+| 품질 검사 설정 | `build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt` | Detekt와 Kover 적용 |
+| 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt` | 앱 모듈에 `kguard.quality` 적용 |
+| 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt` | 안드로이드 라이브러리 모듈에 `kguard.quality` 적용 |
+| 품질 검사 설정 | `build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt` | JVM 라이브러리 모듈에 `kguard.quality` 적용 |
 
 나머지 기준 문서(개발 규칙, 테스트 전략, 품질 기준, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
 
