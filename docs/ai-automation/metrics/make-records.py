@@ -9,6 +9,7 @@
   기본값으로 실행하면 기존 동작과 같다.
 
 - <BASELINE_DIR>/raw/ 의 build-benchmark.csv, build-env.json, app-size.csv, app-size-env.json을 읽는다.
+- --raw-dir에 quality-detekt.csv, quality-coverage.csv, quality-env.json이 있으면 코드 품질과 커버리지도 기록한다.
 - 기록은 <BASELINE_DIR>/<metric>.json 이 아니라 measurement_id 이름의 파일로 만든다.
   같은 파일이 이미 있으면 덮어쓰지 않고 중단한다(측정 기록은 추가만, plan.md 7.1).
 - 4절 표에 넣을 요약을 출력한다.
@@ -43,6 +44,13 @@ SIZE_METRICS = {
     "apk": ("app.size.apk", "size-apk-v1", "./gradlew clean assembleRelease 결과 app-release-unsigned.apk"),
     "aab": ("app.size.aab", "size-aab-v1", "./gradlew clean bundleRelease 결과 app-release.aab"),
 }
+
+QUALITY_METRICS = [
+    # (metric_id, scenario_id, 단위, 방향, 원본 CSV, 열)
+    ("code.static_analysis.issues", "quality-detekt-v1", "count", "lower_is_better", "quality-detekt.csv", "issues"),
+    ("code.complexity.cyclomatic", "quality-detekt-v1", "count", "lower_is_better", "quality-detekt.csv", "cyclomatic_complexity"),
+    ("test.coverage.line", "quality-kover-v1", "percent", "higher_is_better", "quality-coverage.csv", "line_coverage_percent"),
+]
 
 
 def stats(values):
@@ -160,6 +168,37 @@ def size_records(raw_dir):
     return out
 
 
+def quality_records(raw_dir):
+    env = json.load(open(raw_dir / "quality-env.json"))
+    date = env["started_at"][:10]
+    out = []
+    for metric_id, scenario_id, unit, direction, name, column in QUALITY_METRICS:
+        rows = list(csv.DictReader(open(raw_dir / name, encoding="utf-8")))
+        # Detekt는 모듈별 행과 합계(TOTAL) 행이 있다. 합계를 기록하고 모듈별 값은 원본 CSV에 둔다.
+        rows = [r for r in rows if r.get("module", "TOTAL") == "TOTAL"]
+        values = [float(r[column]) if unit == "percent" else int(r[column]) for r in rows]
+        rec = base_record(env["finished_at"], date, metric_id, scenario_id, unit, env)
+        rec["direction"] = direction
+        rec["conditions"] = {
+            "tool": "measure-quality.sh: ./gradlew clean detekt --continue, ./gradlew :koverXmlReport :koverLog",
+            "tool_version": f"도구 설정 {env['tools_commit'][:7]}(Detekt 1.23.8, Kover 0.9.11, 기본 설정); JDK {env['jdk']}",
+            "warmup": 0,
+            "iterations": len(values),
+            "cache_state": "매 반복 clean 후 실행, 빌드 캐시 미사용(프로젝트 설정)",
+            "deterministic": len(set(values)) == 1,
+            "checkout": "기준 커밋의 별도 git worktree에 도구 설정만 적용",
+            "raw": f"{raw_dir.name}/{name}",
+        }
+        if metric_id == "test.coverage.line":
+            rec["conditions"]["lines"] = {"missed": int(rows[0]["line_missed"]), "covered": int(rows[0]["line_covered"])}
+            rec["conditions"]["scope"] = "11개 모듈 합계, debug·release 단위 테스트, 생성 코드(Hilt, databinding, Room 등) 포함"
+        rec["raw_values"] = values
+        rec["stats"] = stats(values)
+        rec["change"]["purpose"] = "최초 기준선(1단계 3번 작업에서 측정)"
+        out.append(rec)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("baseline_dir", type=Path)
@@ -174,6 +213,8 @@ def main():
         records += build_records(raw, args.scenario_version)
     if (raw / "app-size.csv").exists():
         records += size_records(raw)
+    if (raw / "quality-detekt.csv").exists():
+        records += quality_records(raw)
     if not records:
         sys.exit(f"원본 측정값이 없습니다: {raw}")
 
@@ -189,6 +230,8 @@ def main():
         s = rec["stats"]
         if rec["unit"] == "ms":
             conv, unit = 1000, "s"
+        elif rec["unit"] in ("count", "percent"):
+            conv, unit = 1, " " + rec["unit"]
         else:
             conv, unit = 1_000_000, "MB"
         print(f"{rec['metric_id']:28} median={s['median']/conv:.3f}{unit} mean={s['mean']/conv:.3f}{unit} "

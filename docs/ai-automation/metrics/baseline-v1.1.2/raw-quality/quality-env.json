@@ -1,0 +1,11 @@
+{
+  "machine_model": "Mac14,2",
+  "cpu": "Apple M2",
+  "memory_gb": 16,
+  "os": "macOS 27.3.1 (26C91)",
+  "jdk": "21.0.10+7-LTS (Microsoft)",
+  "commit": "850c3f86b0c886792c6679ab00d1124b103e721c",
+  "started_at": "2026-12-28T00:32:17Z",
+  "finished_at": "2026-12-28T00:34:19Z",
+  "tools_commit": "27f545378e9febfeaf9f3058e74c68b4858be71a"
+}

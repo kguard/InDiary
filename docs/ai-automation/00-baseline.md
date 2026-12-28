@@ -168,6 +168,9 @@
 | 자동 생성 예제 테스트 파일 | 17개 | — |
 
 - 1단계에서 이 커밋을 측정할 때는 기준 커밋을 별도 worktree로 체크아웃하고, 1단계와 같은 도구 설정만 적용해 실행한다. 앱 코드는 바꾸지 않는다.
+- 실행(정적 분석, 커버리지):
+  1. `docs/ai-automation/metrics/measure-quality.sh docs/ai-automation/metrics/baseline-v1.1.2/raw-quality`
+  2. `python3 docs/ai-automation/metrics/make-records.py docs/ai-automation/metrics/baseline-v1.1.2 --raw-dir docs/ai-automation/metrics/baseline-v1.1.2/raw-quality`
 
 ### 3.7 개발 생산성
 
@@ -219,6 +222,9 @@
 | 테스트 커버리지 | % | not_measured | | | | | | 1단계 Kover 도입 후 |
 | 사진 로딩 시간 | ms | not_measured | | | | | | 6단계 Macrobenchmark 도입 후 |
 | 수동 배포 소요 시간 | min | not_measured | | | | | | 다음 배포 때 기록(3.8) |
+| 정적 분석 경고 수 | 개 | measured | 213 | 213 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-code-static_analysis-issues-001.json` | Detekt 1.23.8 기본 설정, 11개 모듈 합계(모듈별 값은 `raw-quality/quality-detekt.csv`). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 복잡도(순환 복잡도 합계) | 개 | measured | 306 | 306 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-code-complexity-cyclomatic-001.json` | Detekt 1.23.8의 cyclomatic complexity(mcc), 11개 모듈 합계(모듈별 값은 `raw-quality/quality-detekt.csv`). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 테스트 커버리지(라인) | % | measured | 0 | 0 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-test-coverage-line-001.json` | Kover 0.9.11, 11개 모듈 합계. 3,230줄 중 0줄(생성 코드 포함). 테스트는 자동 생성 예제뿐(3.6). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
 
 ## 5. 측정 기록 정정
 

@@ -98,7 +98,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 - 지금 테스트는 Android Studio가 자동 생성한 예제 테스트(`ExampleUnitTest`, `ExampleInstrumentedTest`)뿐이다.
 - 아키텍처 규칙 검사(Konsist)는 `app`의 테스트 의존성으로 추가되어 있다. 규칙 테스트는 1단계 7번 작업에서 작성한다.
 - Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.
-- 빌드 시간·앱 크기 측정은 `docs/ai-automation/metrics/`의 스크립트로 한다(`00-baseline.md` 3.1, 3.2).
+- 빌드 시간·앱 크기·코드 품질·커버리지 측정은 `docs/ai-automation/metrics/`의 스크립트로 한다(`00-baseline.md` 3.1, 3.2, 3.6).
 
 Gradle 데몬 운영(`project.md` 4절):
 

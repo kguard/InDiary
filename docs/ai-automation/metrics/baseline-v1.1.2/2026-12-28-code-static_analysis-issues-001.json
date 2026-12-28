@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "measurement_id": "2026-12-28-code-static_analysis-issues-001",
+  "metric_id": "code.static_analysis.issues",
+  "unit": "count",
+  "direction": "lower_is_better",
+  "status": "measured",
+  "baseline_kind": "initial",
+  "scenario_id": "quality-detekt-v1",
+  "runner_id": "local-mac01",
+  "version": {
+    "name": "1.1.2",
+    "code": 5,
+    "pr": null,
+    "commit": "850c3f86b0c886792c6679ab00d1124b103e721c"
+  },
+  "environment": {
+    "device": "Mac14,2 (Apple M2, 16GB)",
+    "os": "macOS 27.3.1 (26C91)",
+    "build_type": null,
+    "test_data": null
+  },
+  "conditions": {
+    "tool": "measure-quality.sh: ./gradlew clean detekt --continue, ./gradlew :koverXmlReport :koverLog",
+    "tool_version": "도구 설정 27f5453(Detekt 1.23.8, Kover 0.9.11, 기본 설정); JDK 21.0.10+7-LTS (Microsoft)",
+    "warmup": 0,
+    "iterations": 3,
+    "cache_state": "매 반복 clean 후 실행, 빌드 캐시 미사용(프로젝트 설정)",
+    "deterministic": true,
+    "checkout": "기준 커밋의 별도 git worktree에 도구 설정만 적용",
+    "raw": "raw-quality/quality-detekt.csv"
+  },
+  "raw_values": [
+    213,
+    213,
+    213
+  ],
+  "stats": {
+    "mean": 213,
+    "median": 213,
+    "stddev": 0.0,
+    "stddev_kind": "sample"
+  },
+  "comparison": {
+    "vs_previous": null,
+    "vs_initial": null,
+    "vs_target": null
+  },
+  "change": {
+    "files": [],
+    "feature": "",
+    "purpose": "최초 기준선(1단계 3번 작업에서 측정)"
+  },
+  "measured_at": "2026-12-28T00:34:19Z"
+}
