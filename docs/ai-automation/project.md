@@ -133,22 +133,22 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 
 `plan.md` 4.10의 규칙에 따라 Google 공식 Android Skills(`github.com/android/skills`)를 검토한다.
 
-- 설치: `android skills add <skill> --project=. --agent=claude`. 필요한 skill만 하나씩 설치하고 `.claude/skills/`를 커밋한다.
-- 갱신: `android skills update <skill>`. 검토 후 별도 PR로 한다.
+- 설치: 공식 저장소의 커밋을 정해 필요한 skill 폴더만 `.claude/skills/`에 그대로 복사하고, 라이선스 파일과 함께 커밋한다.
+- 갱신: 새 커밋의 변경 내용을 검토한 뒤 같은 방법으로 복사하고 별도 PR로 한다.
 - 쓰지 않는 방법: `android skills add --all`, Claude Code plugin marketplace로 전체 설치. 둘 다 작업에 필요 없는 skill까지 설치된다.
 - 다른 개발자의 `using-android-skills.md` 같은 개인 환경 지침(개인 경로, Gradle 데몬 일괄 종료)은 가져오지 않는다.
 - 설치 기록은 `skills.md`에 남긴다.
 
-1단계 검토 후보 영역(저장소 폴더 기준, 실제 skill 이름과 내용은 검토 때 확인):
+1단계 검토 후보 영역과 검토 결과(저장소 폴더 기준):
 
-| 영역 | 검토 이유 |
-|---|---|
-| `testing/testing-setup` | 1단계 테스트 환경 구성 |
-| `jetpack-compose` | UI가 모두 Compose |
-| `navigation` | Navigation 설정 정리(사용하지 않는 Fragment 관련 의존 제거) |
-| `performance` | 6단계 성능 측정 |
-| `play` | 7단계 배포 |
-| `build-system/agp/agp-9-upgrade` | 이후 AGP 업그레이드 작업 |
+| 영역 | 검토 이유 | 검토 결과(2026-12-28) |
+|---|---|---|
+| `testing/testing-setup` | 1단계 테스트 환경 구성 | 설치 |
+| `jetpack-compose` | UI가 모두 Compose | 설치 안 함. `jetpack-compose-performance`는 6단계에 재검토 |
+| `navigation` | Navigation 설정 정리(사용하지 않는 Fragment 관련 의존 제거) | 설치 안 함. Navigation 3 전환용과 뒤로 가기 처리용이라 Fragment 의존 제거와 무관 |
+| `performance` | 6단계 성능 측정 | 설치 안 함. 6단계에 재검토 |
+| `play` | 7단계 배포 | 설치 안 함. `play-policy-insights`는 7단계에 재검토 |
+| `build-system/agp/agp-9-upgrade` | 이후 AGP 업그레이드 작업 | 설치 안 함. AGP 9로 올릴 때 재검토 |
 
 ---
 
@@ -217,5 +217,5 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 0 | 완료 | 문서 5개(`plan.md`, `project.md`, `00-project-analysis.md`, `00-baseline.md`, ADR-0001) 저장소 반영, 기준 태그 `baseline-v1.1.2`(`850c3f8`) 생성, 기기 없이 하는 기준선 측정 완료(빌드 시간은 워밍업 10회 run1 채택, 앱 크기). 실기기 항목은 6단계에서 기준 커밋 측정 |
-| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절) |
+| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업 중 공식 skill 검토·도입 완료: `testing-setup` 설치(`skills.md`) |
 | 2~8 | 시작 전 | |
