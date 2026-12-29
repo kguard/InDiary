@@ -172,6 +172,17 @@
   1. `docs/ai-automation/metrics/measure-quality.sh docs/ai-automation/metrics/baseline-v1.1.2/raw-quality`
   2. `python3 docs/ai-automation/metrics/make-records.py docs/ai-automation/metrics/baseline-v1.1.2 --raw-dir docs/ai-automation/metrics/baseline-v1.1.2/raw-quality`
 
+#### 품질 기준 설정으로 다시 측정 (2026-12-29 추가, 별도 기준선)
+
+위 절차(도구 기본 설정, `scenario_id` `…-v1`)는 그대로 두고, `quality-standards.md`의 검사 설정으로 같은 커밋을 측정하는 절차를 별도 기준선으로 추가한다.
+
+- 추가 이유: 1단계 4번 작업에서 Detekt 규칙과 커버리지 제외 대상을 바꿨다. 앱 코드가 같아도 값이 달라지므로 기본 설정으로 잰 값과 비교할 수 없다(`quality-standards.md` 6절).
+- 기록의 `scenario_id`는 `…-v2`로 구분한다. 같은 설정으로 측정한 이후 값은 이 기준선과 비교한다.
+- 경고 수는 기존 경고 목록을 적용하지 않은 전체 수다. 중복률과 테스트 실행 시간은 이때 처음 측정한다.
+- 실행(`1198711`은 검사 설정을 추가한 커밋):
+  1. `TOOLS_COMMIT=1198711 docs/ai-automation/metrics/measure-quality.sh docs/ai-automation/metrics/baseline-v1.1.2/raw-quality-v2`
+  2. `python3 docs/ai-automation/metrics/make-records.py docs/ai-automation/metrics/baseline-v1.1.2 --raw-dir docs/ai-automation/metrics/baseline-v1.1.2/raw-quality-v2 --scenario-version v2`
+
 ### 3.7 개발 생산성
 
 다음 작업 1~2개를 자동화 없이 진행하며 `plan.md` 6.7의 항목으로 기록한다. 자동화 이전 작업이므로 AI 실행 시간, 승인 대기 시간, 자동화 성공률, AI 사용 비용, 개발자 개입 횟수, 개발자 검토 발견 결함은 해당 없음으로 둔다. 이 기록은 초기 참고 자료이며, 이후 비슷한 유형·규모의 작업 표본을 계속 쌓아 비교한다. `plan.md` 7.2에 따라 0단계 완료 조건은 아니다.
@@ -225,6 +236,11 @@
 | 정적 분석 경고 수 | 개 | measured | 213 | 213 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-code-static_analysis-issues-001.json` | Detekt 1.23.8 기본 설정, 11개 모듈 합계(모듈별 값은 `raw-quality/quality-detekt.csv`). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
 | 복잡도(순환 복잡도 합계) | 개 | measured | 306 | 306 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-code-complexity-cyclomatic-001.json` | Detekt 1.23.8의 cyclomatic complexity(mcc), 11개 모듈 합계(모듈별 값은 `raw-quality/quality-detekt.csv`). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
 | 테스트 커버리지(라인) | % | measured | 0 | 0 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-28-test-coverage-line-001.json` | Kover 0.9.11, 11개 모듈 합계. 3,230줄 중 0줄(생성 코드 포함). 테스트는 자동 생성 예제뿐(3.6). 기준 커밋에 도구 설정(`27f5453`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 정적 분석 경고 수 (품질 기준 설정) | 개 | measured | 124 | 124 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-29-code-static_analysis-issues-001.json` | Detekt 1.23.8, `quality-standards.md` 8절 설정(`scenario_id` …-v2, 원본 `raw-quality-v2/`). 11개 모듈 합계, 기존 경고 목록 미적용. 기준 커밋에 도구 설정(`1198711`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 복잡도(순환 복잡도 합계) (품질 기준 설정) | 개 | measured | 306 | 306 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-29-code-complexity-cyclomatic-001.json` | Detekt 1.23.8의 cyclomatic complexity(mcc), 11개 모듈 합계. 기준 커밋에 도구 설정(`1198711`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 테스트 커버리지(라인) (품질 기준 설정) | % | measured | 0 | 0 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-29-test-coverage-line-001.json` | Kover 0.9.11, 11개 모듈 합계. 2,335줄 중 0줄(생성 코드와 미리보기 함수 제외). 테스트는 자동 생성 예제뿐(3.6). 기준 커밋에 도구 설정(`1198711`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 중복률 | % | measured | 12.06 | 12.06 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-29-code-duplication-lines-001.json` | PMD CPD 7.31.0, 100토큰 이상. 5,455줄 중 658줄, 5곳. 기준 커밋에 도구 설정(`1198711`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. 3회 같은 값 |
+| 테스트 실행 시간 | ms | measured | 49 | 49.33 | 5.51 | 3 | `metrics/baseline-v1.1.2/2026-12-29-test-duration-001.json` | `testDebugUnitTest`와 `:core:model:test`의 테스트 9개(모두 통과) 실행 시간 합계, 컴파일 제외. 자동 생성 예제뿐(3.6). 기준 커밋에 도구 설정(`1198711`)만 적용(3.6). Mac14,2·macOS 27.3.1·JDK 21.0.10. |
 
 ## 5. 측정 기록 정정
 

@@ -1,0 +1,13 @@
+{
+  "machine_model": "Mac14,2",
+  "cpu": "Apple M2",
+  "memory_gb": 16,
+  "os": "macOS 27.3.1 (26C91)",
+  "jdk": "21.0.10+7-LTS (Microsoft)",
+  "commit": "850c3f86b0c886792c6679ab00d1124b103e721c",
+  "started_at": "2026-12-29T02:36:54Z",
+  "finished_at": "2026-12-29T02:39:07Z",
+  "tools_commit": "11987110b42522f3f33b52e3399085f386b9726f",
+  "pmd_version": "7.31.0",
+  "cpd_minimum_tokens": 100
+}
