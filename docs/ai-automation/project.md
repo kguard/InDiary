@@ -58,13 +58,14 @@
 | 에이전트 지침 | `AGENTS.md` | 모든 코딩 Agent가 따르는 지침 |
 | Claude Code 지침 진입점 | `CLAUDE.md` | `AGENTS.md` 가져오기 한 줄 |
 | Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙 |
+| 개발 규칙 | `docs/ai-automation/development-rules.md` | 코드 작성 규칙과 코드 리뷰 항목 |
 | 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt` | Detekt와 Kover 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt` | 앱 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt` | 안드로이드 라이브러리 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt` | JVM 라이브러리 모듈에 `kguard.quality` 적용 |
 
-나머지 기준 문서(개발 규칙, 테스트 전략, 품질 기준, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
+나머지 기준 문서(테스트 전략, 품질 기준, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
 
 ---
 
@@ -170,7 +171,7 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 - 지금 debug 빌드는 운영 앱과 applicationId(`com.kguard.indiary`)가 같고 서명 키가 다르다. 그래서 Play 스토어 버전이 설치된 기기에는 설치되지 않는다. 설치하려고 기존 앱을 지우면 기기의 InDiary 기록이 모두 사라진다.
 - 1단계에서 debug 빌드에 `applicationIdSuffix`를 추가해 운영 앱과 함께 설치되게 한다. 그 전까지 검토용 빌드는 InDiary가 설치되어 있지 않은 기기, 또는 기존 앱을 지워도 되는 기기에만 설치한다. 패키지 서명은 기기의 모든 사용자에게 같이 적용되므로, 보조 사용자 프로필로는 피할 수 없다.
 
-코드 리뷰 항목은 1단계에서 개발 규칙과 함께 정한다.
+코드 리뷰 항목은 `development-rules.md` 4절과 15절에 있다.
 
 ---
 
@@ -217,5 +218,5 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 0 | 완료 | 문서 5개(`plan.md`, `project.md`, `00-project-analysis.md`, `00-baseline.md`, ADR-0001) 저장소 반영, 기준 태그 `baseline-v1.1.2`(`850c3f8`) 생성, 기기 없이 하는 기준선 측정 완료(빌드 시간은 워밍업 10회 run1 채택, 앱 크기). 실기기 항목은 6단계에서 기준 커밋 측정 |
-| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업 중 공식 skill 검토·도입 완료: `testing-setup` 설치(`skills.md`) |
+| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업 중 공식 skill 검토·도입 완료: `testing-setup` 설치(`skills.md`). 개발 규칙 작성 완료: `development-rules.md`(코드 리뷰 항목 포함) |
 | 2~8 | 시작 전 | |

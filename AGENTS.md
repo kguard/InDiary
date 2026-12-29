@@ -10,6 +10,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 
 - `docs/ai-automation/plan.md`: AI 자동화 공통 계획
 - `docs/ai-automation/project.md`: 프로젝트 적용 문서
+- `docs/ai-automation/development-rules.md`: 코드 작성 규칙과 코드 리뷰 항목
 - `docs/adr/`: 결정 기록(ADR)
 
 ### 2. 보호 문서 (`plan.md` 7.1 요약)
