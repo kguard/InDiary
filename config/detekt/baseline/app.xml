@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:IndiaryApp.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun IndiaryApp( windowSizeClass: WindowSizeClass, appState: IndiaryAppState = rememberIndiaryAppState( windowSizeClass = windowSizeClass ) )</ID>
+    <ID>MagicNumber:SplashScreen.kt$2000L</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.indiary.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:InDiaryApplication.kt$com.kguard.indiary.InDiaryApplication.kt</ID>
+    <ID>NewLineAtEndOfFile:IndiaryApp.kt$com.kguard.indiary.compose.ui.IndiaryApp.kt</ID>
+    <ID>NewLineAtEndOfFile:IndiaryAppState.kt$com.kguard.indiary.compose.ui.IndiaryAppState.kt</ID>
+    <ID>NewLineAtEndOfFile:IndiaryNavHost.kt$com.kguard.indiary.compose.navigation.IndiaryNavHost.kt</ID>
+    <ID>NewLineAtEndOfFile:MainComposeActivity.kt$com.kguard.indiary.compose.MainComposeActivity.kt</ID>
+    <ID>NewLineAtEndOfFile:SplashScreen.kt$com.kguard.indiary.compose.ui.SplashScreen.kt</ID>
+    <ID>TopLevelPropertyNaming:SplashScreen.kt$const val splash = "splash"</ID>
+    <ID>UnusedParameter:IndiaryApp.kt$modifier: Modifier = Modifier</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

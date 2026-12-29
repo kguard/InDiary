@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:MemoryUseCase.kt$com.kguard.indiary.core.domain.MemoryUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonUseCase.kt$com.kguard.indiary.core.domain.PersonUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UseCaseModule.kt$com.kguard.indiary.core.domain.di.UseCaseModule.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -73,7 +73,7 @@
 
 | 번호 | 내용 | 처리 |
 |---|---|---|
-| 1 | `feature:person`의 `PersonDetailScreen`이 `feature:memory`의 `MemoryMainScreen`을 화면 안에 넣어 사용. `MemoryMainScreen`은 상태 없는 Composable이며 `core:ui`의 `MemoryCard`와 같은 모듈의 `MemoryDeleteDialog`(core:designsystem, core:model만 사용)를 씀 | ADR-0001: 목록 Composable과 삭제 다이얼로그를 `core:ui`로 이동하고 의존 제거 |
+| 1 | `feature:person`의 `PersonDetailScreen`이 `feature:memory`의 `MemoryMainScreen`을 화면 안에 넣어 사용. `MemoryMainScreen`은 ViewModel을 쓰지 않고, 삭제 다이얼로그 표시와 밀기 동작의 화면 상태를 안에 둔다. `core:ui`의 `MemoryCard`와 같은 모듈의 `MemoryDeleteDialog`(core:designsystem, core:model만 사용)를 씀 | ADR-0001: 목록 Composable과 삭제 다이얼로그를 `core:ui`로 이동하고 의존 제거 |
 | 2 | 사용하지 않는 것으로 보이는 설정: viewBinding, dataBinding, Safe Args 플러그인, navigation-fragment, navigation-ui, feature convention plugin의 livedata 의존성 | 1단계에서 회귀 테스트 작성 후 하나씩 제거하며 빌드·테스트로 확인 |
 | 3 | 빈 모듈 `core:network`, settings에 등록되지 않은 `core/core` 디렉터리 | 1단계에서 정리 여부 결정 |
 | 4 | `.DS_Store`가 `.gitignore`에 없음 | 1단계에서 추가 |
@@ -106,3 +106,7 @@ GitHub: 저장소는 공개, 개인 계정(`kguard`) 소유다. 브랜치 보호
 | 버전 코드·이름 갱신, 서명, 업로드 | 7단계 |
 | README 버전 이력 갱신 | 2단계 이후 문서 자동화 |
 | 의존성 버전 업데이트(커밋 기록상 반복 작업) | 2단계 이후 |
+
+## 정정 내역
+
+- 2026-12-29 사용자 승인으로 정정: 6절 1번의 `MemoryMainScreen` 설명 "상태 없는 Composable"이 기준 커밋의 코드와 달라, 화면 상태를 안에 둔다는 내용으로 바꿈.

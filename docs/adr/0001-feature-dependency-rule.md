@@ -4,12 +4,13 @@
 - 날짜: 2026-12-19
 - 승인 근거: 2026-12-19 개발자 검토에서 "feature 모듈 간 구현에 대한 직접 의존은 금지하는 방향으로 진행" 결정
 - 변경 규칙: 승인된 ADR의 결정 내용은 수정하지 않는다. 결정을 바꾸려면 새 ADR을 작성하고, 이 문서의 상태만 "대체됨(ADR 번호)"으로 바꾼다(`plan.md` 7.1)
+- 정정 내역: 2026-12-29 개발자 승인으로 정정. 배경의 `MemoryMainScreen` 설명 "상태를 갖지 않는 Composable"이 코드와 달라, 화면 상태를 안에 둔다는 내용으로 바꿈. 결정 내용은 바꾸지 않음
 
 ## 배경
 
 `feature:person`이 `feature:memory`에 직접 의존한다. `PersonDetailScreen`의 두 번째 탭이 `feature:memory`의 `MemoryMainScreen`을 화면 안에 그대로 넣어 사용하기 때문이다.
 
-- `MemoryMainScreen`은 상태를 갖지 않는 Composable로, 추억 목록과 클릭·슬라이드 콜백을 매개변수로 받는다.
+- `MemoryMainScreen`은 ViewModel을 쓰지 않고, 삭제 다이얼로그 표시와 밀기 동작의 화면 상태를 안에 둔다. 추억 목록과 클릭·슬라이드 콜백은 매개변수로 받는다.
 - 내부에서 `core:ui`의 `MemoryCard`와 같은 모듈의 `MemoryDeleteDialog`를 사용한다.
 - `MemoryDeleteDialog`는 `core:designsystem`과 `core:model`만 사용한다.
 

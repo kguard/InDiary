@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>NewLineAtEndOfFile:DomainPerson.kt$com.kguard.indiary.core.model.DomainPerson.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

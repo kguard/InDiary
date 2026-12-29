@@ -180,7 +180,7 @@ Route → ViewModel → UseCase → Repository → DAO
 
 8절에 더해 아래 표를 따른다.
 
-Detekt 기본 설정은 대문자로 시작하는 Composable 함수 이름을 경고한다. 이 경고 때문에 이름을 바꾸지 않고 8절을 따른다.
+Detekt는 Composable 함수의 이름을 검사하지 않게 설정되어 있다(`quality-standards.md` 8절). Composable 이름은 리뷰에서 8절 규칙으로 확인한다.
 
 | 대상 | 규칙 | 예 |
 |---|---|---|
@@ -254,7 +254,7 @@ Detekt 기본 설정은 대문자로 시작하는 Composable 함수 이름을 �
 | 10 | 검증을 `core:domain`에 둠 | 추억의 제목과 날짜 검사가 `MemoryAddScreen`, `MemoryUpdateScreen`에만 있음 |
 | 10 | 예외 처리 | `PersonUseCase`의 `InvalidPersonException`을 `PersonAddViewModel`에서 처리하지 않음 |
 | 10 | 변환을 함수 하나로 둠 | `PersonRepositoryImpl`, `MemoryRepositoryImpl`이 추가·수정·삭제에서 Entity를 각각 직접 만듦 |
-| 11 | 리소스를 한 모듈에만 둠 | 문자열 이름 64개와 이미지 13개가 여러 모듈에 있음. `DeletePerson`, `DeleteMemory`는 `app`과 `core:designsystem`의 문구가 다름 |
+| 11 | 리소스를 한 모듈에만 둠 | 문자열 63개, 문자열 배열 1개, 이미지 13개가 여러 모듈에 있음. `DeletePerson`, `DeleteMemory`는 `app`과 `core:designsystem`의 문구가 다름 |
 | 11 | 한 기능에서만 쓰는 리소스 위치 | 한 `feature`에서만 쓰는 문자열 26개와 문자열 배열 1개가 `core:designsystem`에 있음 |
 | 12 | 미리보기 이름 | `IndiaryNavigationBarPreview`, `MemoryDeleteDialogPrv`, `PersonDeletePrev` 등 |
 | 12 | 문자열 이름 | `hello_blank_fragment`, `clear`, `favorite` |

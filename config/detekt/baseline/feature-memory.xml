@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:MemoryAddScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @SuppressLint("MutableCollectionMutableState", "UnusedMaterial3ScaffoldPaddingParameter") @Composable internal fun MemoryAddScreen( modifier: Modifier = Modifier, persons: List&lt;DomainPerson&gt;, onAddClick: (DomainMemory) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:MemoryDateRangePicker.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MemoryDateRangePicker( onConfirm: (String) -&gt; Unit )</ID>
+    <ID>LongMethod:MemoryDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @Composable fun MemoryDetailScreen( modifier: Modifier = Modifier, memory: DomainMemory, person: DomainPerson? = null, onUpdateClick: () -&gt; Unit, onDeleteClick: (DomainMemory) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:MemoryMainScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun MemoryMainScreen( onCardClick: (Int) -&gt; Unit, onCardSlide: (DomainMemory) -&gt; Unit, memories: List&lt;DomainMemory&gt;, )</ID>
+    <ID>LongMethod:MemoryUpdateScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @SuppressLint("MutableCollectionMutableState", "UnusedMaterial3ScaffoldPaddingParameter") @Composable internal fun MemoryUpdateScreen( memory: DomainMemory, memoryPerson: DomainPerson? = null, persons: List&lt;DomainPerson&gt;, onUpdateClick: (DomainMemory) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:MemoryWithDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MemoryWithDialog( persons: List&lt;DomainPerson&gt;, onItemClick: (DomainPerson?) -&gt; Unit )</ID>
+    <ID>LongMethod:MemoryWithDialog.kt$@SuppressLint("UnrememberedMutableState") @Preview(showSystemUi = true) @Composable private fun MemoryWithDialogButtonPrev()</ID>
+    <ID>MagicNumber:MemoryAddScreen.kt$5</ID>
+    <ID>MagicNumber:MemoryDateRangePicker.kt$20</ID>
+    <ID>MagicNumber:MemoryUpdateScreen.kt$5</ID>
+    <ID>MagicNumber:MemoryWithDialog.kt$20</ID>
+    <ID>MaxLineLength:MemoryDetailScreen.kt$if(memory.personId != null) memoryDetailViewModel.getPerson(memory.personId!!) else memoryDetailViewModel.clearPerson()</ID>
+    <ID>MaxLineLength:MemoryUpdateScreen.kt$if (memory.personId != null) memoryDetailViewModel.getPerson(personId = memory.personId!!) else memoryDetailViewModel.clearPerson()</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.indiary.feature.memory.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryAddViewModel.kt$com.kguard.indiary.feature.memory.viewmodel.MemoryAddViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryDateRangePicker.kt$com.kguard.indiary.feature.memory.component.MemoryDateRangePicker.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryDetailViewModel.kt$com.kguard.indiary.feature.memory.viewmodel.MemoryDetailViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryMainViewModel.kt$com.kguard.indiary.feature.memory.viewmodel.MemoryMainViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryNavigation.kt$com.kguard.indiary.feature.memory.navigation.MemoryNavigation.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryPhotoPicker.kt$com.kguard.indiary.feature.memory.component.MemoryPhotoPicker.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryWithDialog.kt$com.kguard.indiary.feature.memory.component.MemoryWithDialog.kt</ID>
+    <ID>TopLevelPropertyNaming:MemoryNavigation.kt$const val memoryAddRoute = "memory_add_rout"</ID>
+    <ID>TopLevelPropertyNaming:MemoryNavigation.kt$const val memoryDetailRoute = "memory_detail_rout/{$MEMORY_ID}"</ID>
+    <ID>TopLevelPropertyNaming:MemoryNavigation.kt$const val memoryMainRoute = "memory_main_rout"</ID>
+    <ID>TopLevelPropertyNaming:MemoryNavigation.kt$const val memoryUpdateRoute = "memory_update_rout"</ID>
+    <ID>UnusedParameter:MemoryAddScreen.kt$modifier: Modifier = Modifier</ID>
+    <ID>UnusedParameter:MemoryDetailScreen.kt$memoryId : Int</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

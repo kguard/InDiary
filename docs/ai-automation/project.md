@@ -33,10 +33,11 @@
 | 작업 실행 | 배포 | Fastlane, Google Play Developer API | 도입 예정(7단계) |
 | 판정 | 단위 테스트 | JUnit4, kotlin-test | 사용 중(템플릿 테스트만 있음) |
 | 판정 | Compose UI 테스트 | Robolectric + Compose UI Test | 도입 예정(1단계) |
-| 판정 | 정적 분석 | Detekt | 사용 중(검사 기준값 미정) |
+| 판정 | 정적 분석 | Detekt | 사용 중 |
+| 판정 | 안드로이드 검사 | Android Lint (ADR-0004) | 사용 중 |
 | 판정 | 아키텍처 규칙 검사 | Konsist (계층·패키지 import 규칙) | 의존성만 추가됨(규칙 테스트는 1단계 7번 작업) |
 | 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0003) | 사용 중(`checkFeatureDependencies`) |
-| 판정 | 커버리지 | Kover | 사용 중(커버리지 기준값 미정) |
+| 판정 | 커버리지 | Kover | 사용 중(하한값은 1단계 5번 작업에서 정함) |
 | 운영 | 오류 수집 | Firebase Crashlytics (Firebase MCP 서버로 조회) | 도입 예정(7단계) |
 | 운영 | 기능 비활성화 | Firebase Remote Config | 도입 예정(7단계) |
 
@@ -59,13 +60,15 @@
 | Claude Code 지침 진입점 | `CLAUDE.md` | `AGENTS.md` 가져오기 한 줄 |
 | Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙 |
 | 개발 규칙 | `docs/ai-automation/development-rules.md` | 코드 작성 규칙과 코드 리뷰 항목 |
-| 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기 |
+| 품질 기준 | `docs/ai-automation/quality-standards.md` | 통과해야 하는 검사와 기준값 |
+| 품질 검사 설정 | `config/detekt/` | Detekt 규칙과 모듈별 기존 경고 목록 |
+| 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기와 제외 대상 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt` | Detekt와 Kover 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt` | 앱 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt` | 안드로이드 라이브러리 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt` | JVM 라이브러리 모듈에 `kguard.quality` 적용 |
 
-나머지 기준 문서(테스트 전략, 품질 기준, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
+나머지 기준 문서(테스트 전략, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
 
 ---
 
@@ -85,7 +88,7 @@
 | 배터리 | 지원 기기가 있을 때 측정 | |
 | 앱 크기 | APK·AAB 파일 크기 | 저장소에 서명 설정이 없어 서명 전 크기 |
 | 빌드 | gradle-profiler (`docs/ai-automation/metrics/build.scenarios`) | |
-| 코드 품질 | Detekt | |
+| 코드 품질 | Detekt, PMD CPD(중복률, ADR-0004) | |
 | 테스트·커버리지 | Gradle 테스트 결과, Kover | |
 | UI 시나리오·테스트 데이터 | Maestro 또는 `adb shell input` | 가상 데이터만 사용. 6단계부터 Maestro 시나리오는 GitHub Actions의 에뮬레이터에서 자동 실행(기능 확인용) |
 | AI QA | Firebase App Testing agent | 미리보기 기능, 월 200회·실행당 5분 제한 |

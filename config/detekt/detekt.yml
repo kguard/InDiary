@@ -1,0 +1,18 @@
+# Detekt 규칙. 기본 설정에 아래만 바꾼다(docs/ai-automation/quality-standards.md 8절).
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+
+coroutines:
+  GlobalCoroutineUsage:
+    active: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview', 'ThemePreviews']

@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.common</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.common.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ListLiveData.kt$com.kguard.indiary.core.common.ListLiveData.kt</ID>
+    <ID>NewLineAtEndOfFile:Utils.kt$com.kguard.indiary.core.common.Utils.kt</ID>
+    <ID>TooManyFunctions:ListLiveData.kt$ListLiveData&lt;T&gt; : MutableLiveData</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

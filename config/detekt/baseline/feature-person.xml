@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:PersonAddScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @OptIn(ExperimentalMaterial3Api::class) @Composable internal fun PersonAddScreen( modifier: Modifier = Modifier, onAddClick: (DomainPerson) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:PersonDetailScreen.kt$@Composable fun PersonFeatureScreen( modifier: Modifier = Modifier, person: DomainPerson, memories: List&lt;DomainMemory&gt;? = null, age: String, onUpdateClick: () -&gt; Unit, onDeleteClick: (DomainPerson) -&gt; Unit, )</ID>
+    <ID>LongMethod:PersonMainScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable internal fun PersonMainScreen( onCardClick: (Int) -&gt; Unit, onCheckedChange: (DomainPerson) -&gt; Unit, onCardSlide: (DomainPerson) -&gt; Unit, persons: List&lt;DomainPerson&gt;? = null, memories: List&lt;DomainMemory&gt;? = null )</ID>
+    <ID>LongMethod:PersonUpdateScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @OptIn(ExperimentalMaterial3Api::class) @Composable fun PersonUpdateScreen( modifier: Modifier = Modifier, person: DomainPerson, onUpdateClick: (DomainPerson) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>LongParameterList:PersonDetailScreen.kt$( modifier: Modifier = Modifier, person: DomainPerson, age: String, memories: List&lt;DomainMemory&gt;?, onCardClick: (Int) -&gt; Unit, onCardSlide: (DomainMemory) -&gt; Unit, onUpdateClick: () -&gt; Unit, onDeleteClick: (DomainPerson) -&gt; Unit, onBackClick: () -&gt; Unit )</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.indiary.feature.person.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonAddScreen.kt$com.kguard.indiary.feature.person.screen.PersonAddScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonAddViewModel.kt$com.kguard.indiary.feature.person.viewmodel.PersonAddViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonDeleteDialog.kt$com.kguard.indiary.feature.person.screen.PersonDeleteDialog.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonDetailScreen.kt$com.kguard.indiary.feature.person.screen.PersonDetailScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonDetailViewModel.kt$com.kguard.indiary.feature.person.viewmodel.PersonDetailViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonMainViewModel.kt$com.kguard.indiary.feature.person.viewmodel.PersonMainViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonNavigation.kt$com.kguard.indiary.feature.person.navigation.PersonNavigation.kt</ID>
+    <ID>TopLevelPropertyNaming:PersonNavigation.kt$const val personAddRoute = "person_add_rout"</ID>
+    <ID>TopLevelPropertyNaming:PersonNavigation.kt$const val personDetailRoute = "person_detail_rout/{$PERSON_ID}"</ID>
+    <ID>TopLevelPropertyNaming:PersonNavigation.kt$const val personMainRoute = "person_main_rout"</ID>
+    <ID>TopLevelPropertyNaming:PersonNavigation.kt$const val personUpdateRoute = "person_update_rout"</ID>
+    <ID>UnusedParameter:PersonDetailScreen.kt$modifier: Modifier = Modifier</ID>
+    <ID>UnusedParameter:PersonDetailScreen.kt$personId: Int</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+    <ID>WildcardImport:PersonMainScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:PersonMainViewModel.kt$import androidx.lifecycle.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

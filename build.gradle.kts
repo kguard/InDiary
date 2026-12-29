@@ -40,6 +40,45 @@ dependencies {
     kover(project(":feature:person"))
 }
 
+// 생성 코드와 미리보기를 커버리지에서 제외한다(docs/ai-automation/quality-standards.md 9절).
+kover {
+    reports {
+        filters {
+            excludes {
+                classes(
+                    // Hilt
+                    "*.Hilt_*",
+                    "*_HiltModules*",
+                    "*_HiltComponents*",
+                    "*_Factory",
+                    "*_Factory\$*",
+                    "*_Provide*Factory",
+                    "*_Provide*Factory\$*",
+                    "*_MembersInjector",
+                    "*_GeneratedInjector",
+                    "*.Dagger*",
+                    "hilt_aggregated_deps.*",
+                    "dagger.hilt.internal.*",
+                    // Room
+                    "*_Impl",
+                    "*_Impl\$*",
+                    // 데이터 바인딩
+                    "*.BR",
+                    "*.DataBinderMapperImpl",
+                    "*.DataBinderMapperImpl\$*",
+                    "*.databinding.*",
+                    // 빌드
+                    "*.BuildConfig",
+                )
+                annotatedBy(
+                    "androidx.compose.ui.tooling.preview.Preview",
+                    "*.ThemePreviews",
+                )
+            }
+        }
+    }
+}
+
 // feature 모듈이 다른 feature 모듈에 의존하면 실패한다(ADR-0001).
 // 모든 의존성 설정에 선언된 프로젝트 의존을 검사한다. projects.feature.x와 project(":feature:x") 모두 ProjectDependency다.
 // check에는 연결하지 않는다(규칙 고정은 1단계 7번 작업).

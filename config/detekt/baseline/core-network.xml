@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.network</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.network.ExampleUnitTest.kt</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

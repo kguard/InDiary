@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.data</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.data.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryRepository.kt$com.kguard.indiary.core.data.repository.MemoryRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryRepositoryImpl.kt$com.kguard.indiary.core.data.repositoryimpl.MemoryRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonRepository.kt$com.kguard.indiary.core.data.repository.PersonRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonRepositoryImpl.kt$com.kguard.indiary.core.data.repositoryimpl.PersonRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:RepositoryModule.kt$com.kguard.indiary.core.data.di.RepositoryModule.kt</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

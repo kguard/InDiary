@@ -9,7 +9,7 @@
   기본값으로 실행하면 기존 동작과 같다.
 
 - <BASELINE_DIR>/raw/ 의 build-benchmark.csv, build-env.json, app-size.csv, app-size-env.json을 읽는다.
-- --raw-dir에 quality-detekt.csv, quality-coverage.csv, quality-env.json이 있으면 코드 품질과 커버리지도 기록한다.
+- --raw-dir에 quality-*.csv, quality-env.json이 있으면 코드 품질, 커버리지, 테스트도 기록한다.
 - 기록은 <BASELINE_DIR>/<metric>.json 이 아니라 measurement_id 이름의 파일로 만든다.
   같은 파일이 이미 있으면 덮어쓰지 않고 중단한다(측정 기록은 추가만, plan.md 7.1).
 - 4절 표에 넣을 요약을 출력한다.
@@ -47,9 +47,12 @@ SIZE_METRICS = {
 
 QUALITY_METRICS = [
     # (metric_id, scenario_id, 단위, 방향, 원본 CSV, 열)
-    ("code.static_analysis.issues", "quality-detekt-v1", "count", "lower_is_better", "quality-detekt.csv", "issues"),
-    ("code.complexity.cyclomatic", "quality-detekt-v1", "count", "lower_is_better", "quality-detekt.csv", "cyclomatic_complexity"),
-    ("test.coverage.line", "quality-kover-v1", "percent", "higher_is_better", "quality-coverage.csv", "line_coverage_percent"),
+    # scenario_id 뒤에 --scenario-version이 붙는다. v1은 도구 기본 설정, v2부터는 quality-standards.md 설정이다.
+    ("code.static_analysis.issues", "quality-detekt", "count", "lower_is_better", "quality-detekt.csv", "issues"),
+    ("code.complexity.cyclomatic", "quality-detekt", "count", "lower_is_better", "quality-detekt.csv", "cyclomatic_complexity"),
+    ("test.coverage.line", "quality-kover", "percent", "higher_is_better", "quality-coverage.csv", "line_coverage_percent"),
+    ("test.duration", "quality-tests", "ms", "lower_is_better", "quality-tests.csv", "duration_ms"),
+    ("code.duplication.lines", "quality-cpd", "percent", "lower_is_better", "quality-duplication.csv", "duplicated_percent"),
 ]
 
 
@@ -168,20 +171,24 @@ def size_records(raw_dir):
     return out
 
 
-def quality_records(raw_dir):
+def quality_records(raw_dir, scenario_version):
     env = json.load(open(raw_dir / "quality-env.json"))
     date = env["started_at"][:10]
     out = []
+    settings = "기본 설정" if scenario_version == "v1" else "quality-standards.md 설정"
     for metric_id, scenario_id, unit, direction, name, column in QUALITY_METRICS:
+        # 테스트와 중복률 CSV는 2026-12-29 이후 측정에만 있다.
+        if not (raw_dir / name).exists():
+            continue
         rows = list(csv.DictReader(open(raw_dir / name, encoding="utf-8")))
         # Detekt는 모듈별 행과 합계(TOTAL) 행이 있다. 합계를 기록하고 모듈별 값은 원본 CSV에 둔다.
         rows = [r for r in rows if r.get("module", "TOTAL") == "TOTAL"]
         values = [float(r[column]) if unit == "percent" else int(r[column]) for r in rows]
-        rec = base_record(env["finished_at"], date, metric_id, scenario_id, unit, env)
+        rec = base_record(env["finished_at"], date, metric_id, f"{scenario_id}-{scenario_version}", unit, env)
         rec["direction"] = direction
         rec["conditions"] = {
             "tool": "measure-quality.sh: ./gradlew clean detekt --continue, ./gradlew :koverXmlReport :koverLog",
-            "tool_version": f"도구 설정 {env['tools_commit'][:7]}(Detekt 1.23.8, Kover 0.9.11, 기본 설정); JDK {env['jdk']}",
+            "tool_version": f"도구 설정 {env['tools_commit'][:7]}(Detekt 1.23.8, Kover 0.9.11, {settings}); JDK {env['jdk']}",
             "warmup": 0,
             "iterations": len(values),
             "cache_state": "매 반복 clean 후 실행, 빌드 캐시 미사용(프로젝트 설정)",
@@ -191,10 +198,21 @@ def quality_records(raw_dir):
         }
         if metric_id == "test.coverage.line":
             rec["conditions"]["lines"] = {"missed": int(rows[0]["line_missed"]), "covered": int(rows[0]["line_covered"])}
-            rec["conditions"]["scope"] = "11개 모듈 합계, debug·release 단위 테스트, 생성 코드(Hilt, databinding, Room 등) 포함"
+            rec["conditions"]["scope"] = "11개 모듈 합계, debug·release 단위 테스트, 생성 코드(Hilt, databinding, Room 등) " + (
+                "포함" if scenario_version == "v1" else "와 미리보기 함수 제외")
+        elif metric_id == "test.duration":
+            rec["conditions"]["tests"] = {k: int(rows[0][k]) for k in ("tests", "failures", "errors", "skipped")}
+            rec["conditions"]["scope"] = "testDebugUnitTest와 :core:model:test의 테스트 실행 시간 합계(컴파일 제외)"
+        elif metric_id == "code.duplication.lines":
+            rec["conditions"]["tool"] = f"measure-quality.sh: pmd cpd --minimum-tokens {env['cpd_minimum_tokens']} --language kotlin"
+            rec["conditions"]["tool_version"] = f"PMD {env['pmd_version']}; JDK {env['jdk']}"
+            rec["conditions"]["lines"] = {"duplicated": int(rows[0]["duplicated_lines"]), "total": int(rows[0]["total_lines"])}
+            rec["conditions"]["duplications"] = int(rows[0]["duplications"])
         rec["raw_values"] = values
         rec["stats"] = stats(values)
-        rec["change"]["purpose"] = "최초 기준선(1단계 3번 작업에서 측정)"
+        rec["change"]["purpose"] = (
+            "최초 기준선(1단계 3번 작업에서 측정)" if scenario_version == "v1"
+            else "최초 기준선 커밋을 품질 기준 설정으로 다시 측정(1단계 4번 작업)")
         out.append(rec)
     return out
 
@@ -214,7 +232,7 @@ def main():
     if (raw / "app-size.csv").exists():
         records += size_records(raw)
     if (raw / "quality-detekt.csv").exists():
-        records += quality_records(raw)
+        records += quality_records(raw, args.scenario_version)
     if not records:
         sys.exit(f"원본 측정값이 없습니다: {raw}")
 

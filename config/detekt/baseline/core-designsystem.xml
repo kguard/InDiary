@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.designsystem</ID>
+    <ID>MatchingDeclarationName:Background.kt$ThemePreviews</ID>
+    <ID>MaxLineLength:TextButton.kt$IndiaryButton(onClick = {}, text = { Text(text = "TEST 2121") }, leadingIcon = { Icon(imageVector = Icons.Rounded.Add,contentDescription = null) })</ID>
+    <ID>MaxLineLength:Type.kt$//&lt;style name="DM_material_margin" parent="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"&gt;</ID>
+    <ID>MaxLineLength:Type.kt$//&lt;style name="Widget.App.ExtendedFloatingActionButton" parent="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"&gt;</ID>
+    <ID>NewLineAtEndOfFile:Background.kt$com.kguard.indiary.core.designsystem.component.Background.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.designsystem.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:IconButton.kt$com.kguard.indiary.core.designsystem.component.IconButton.kt</ID>
+    <ID>NewLineAtEndOfFile:Tabs.kt$com.kguard.indiary.core.designsystem.component.Tabs.kt</ID>
+    <ID>NewLineAtEndOfFile:TextButton.kt$com.kguard.indiary.core.designsystem.component.TextButton.kt</ID>
+    <ID>NewLineAtEndOfFile:TextField.kt$com.kguard.indiary.core.designsystem.component.TextField.kt</ID>
+    <ID>NewLineAtEndOfFile:TextLine.kt$com.kguard.indiary.core.designsystem.component.TextLine.kt</ID>
+    <ID>NewLineAtEndOfFile:TopAppBar.kt$com.kguard.indiary.core.designsystem.component.TopAppBar.kt</ID>
+    <ID>NewLineAtEndOfFile:Type.kt$com.kguard.indiary.core.designsystem.theme.Type.kt</ID>
+    <ID>UnusedParameter:Theme.kt$darkTheme: Boolean = isSystemInDarkTheme()</ID>
+    <ID>UnusedParameter:Theme.kt$dynamicColor: Boolean = true</ID>
+    <ID>UnusedParameter:TopAppBar.kt$colors: TopAppBarColors = TopAppBarDefaults.centerAlignedTopAppBarColors()</ID>
+    <ID>UnusedPrivateProperty:Theme.kt$private val DarkColorScheme = darkColorScheme( primary = brown20Sub, onPrimary = Color.White, onPrimaryContainer = brown20Sub, background = brown10Third, onBackground = brown30Main )</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

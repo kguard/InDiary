@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ForbiddenComment:MemoryCard.kt$//TODO: 사진 불러오기 안되면 고쳐야됨</ID>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.ui</ID>
+    <ID>MagicNumber:MemoryCard.kt$20</ID>
+    <ID>MagicNumber:PersonCard.kt$20</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.ui.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonCard.kt$com.kguard.indiary.core.ui.PersonCard.kt</ID>
+    <ID>NewLineAtEndOfFile:QuitDialog.kt$com.kguard.indiary.core.ui.QuitDialog.kt</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

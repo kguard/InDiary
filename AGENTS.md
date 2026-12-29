@@ -11,6 +11,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 - `docs/ai-automation/plan.md`: AI 자동화 공통 계획
 - `docs/ai-automation/project.md`: 프로젝트 적용 문서
 - `docs/ai-automation/development-rules.md`: 코드 작성 규칙과 코드 리뷰 항목
+- `docs/ai-automation/quality-standards.md`: 통과해야 하는 검사와 기준값
 - `docs/adr/`: 결정 기록(ADR)
 
 ### 2. 보호 문서 (`plan.md` 7.1 요약)
@@ -82,7 +83,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 
 ### 7. 빌드·테스트 명령
 
-저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다. 정적 분석, 모듈 의존 검사, 커버리지 명령은 1단계 3번 작업에서 실행했다(결과는 ADR-0003).
+저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다. 정적 분석, 모듈 의존 검사, 커버리지 명령은 1단계 3번 작업에서 실행했다(결과는 ADR-0003). 1단계 4번 작업에서 Detekt와 Kover 설정을 바꾸고 안드로이드 검사를 추가한 뒤 debug 빌드, 단위 테스트(전체), `:core:model:test`, 정적 분석, 안드로이드 검사, 커버리지 측정과 판정 명령을 실행했고, 모두 성공했다.
 
 | 목적 | 명령 | 비고 |
 |---|---|---|
@@ -92,10 +93,13 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 | 단위 테스트(전체) | `sh ./gradlew testDebugUnitTest` | JUnit4, kotlin-test. core:model은 JVM 모듈이라 이 태스크가 없음. :core:model:test로 실행 |
 | 단위 테스트(모듈) | `sh ./gradlew :feature:memory:testDebugUnitTest` | 모듈 경로만 바꿔 사용 |
 | 계측 테스트 | `sh ./gradlew connectedDebugAndroidTest` | 연결된 기기·에뮬레이터 필요. 10절 확인 |
-| 정적 분석 | `sh ./gradlew detekt --continue` | Detekt. 지금은 기존 코드에서 발견된 문제 때문에 11개 모듈 모두 실패함 |
+| 정적 분석 | `sh ./gradlew detekt --continue` | Detekt. 기존 경고 목록(`config/detekt/baseline/`)에 없는 경고가 있으면 실패함 |
+| 안드로이드 검사 | `sh ./gradlew lintDebug --continue` | Android Lint. 오류가 있으면 실패함 |
 | 모듈 의존 검사 | `sh ./gradlew checkFeatureDependencies` | 지금은 9절의 현재 예외 때문에 실패함 |
-| 커버리지 | `sh ./gradlew :koverXmlReport :koverLog` | Kover. 모듈을 합친 결과는 `build/reports/kover/report.xml` |
+| 커버리지 측정 | `sh ./gradlew :koverXmlReport :koverLog` | Kover. 모듈을 합친 결과는 `build/reports/kover/report.xml` |
+| 커버리지 판정 | `sh ./gradlew :koverVerify` | 하한값은 1단계 5번 작업에서 정한다. 그 전에는 통과해도 의미가 없음 |
 
+- 검사의 통과 조건은 `docs/ai-automation/quality-standards.md`를 따른다.
 - 지금 테스트는 Android Studio가 자동 생성한 예제 테스트(`ExampleUnitTest`, `ExampleInstrumentedTest`)뿐이다.
 - 아키텍처 규칙 검사(Konsist)는 `app`의 테스트 의존성으로 추가되어 있다. 규칙 테스트는 1단계 7번 작업에서 작성한다.
 - Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.
@@ -145,7 +149,7 @@ Gradle 데몬 운영(`project.md` 4절):
 ### 10. 기기와 사용자 데이터
 
 - 개인 데이터가 있는 기기·사용자에서 `adb shell pm clear`를 실행하지 않는다. 앱 데이터 초기화는 측정 전용 기기나 개인 데이터가 없는 보조 사용자 프로필에서만 한다(`00-baseline.md` 3.0).
-- 사용자를 받는 adb 명령(`pm clear`, `am start`, `am force-stop`)에는 항상 `--user <대상 사용자 ID>`를 붙인다. `--user`가 없으면 시스템 사용자(ID 0)의 데이터가 대상이 된다.
+- 사용자를 받는 adb 명령(`pm clear`, `am start`, `am force-stop`)에는 항상 `--user <대상 사용자 ID>`를 붙인다. `--user`가 없을 때의 대상은 명령마다 다르다. `pm clear`는 시스템 사용자(ID 0)의 데이터를 지운다.
 - debug 빌드는 운영 앱과 applicationId가 같고 서명이 다르다. Play 스토어 버전이 설치된 기기에 설치하려고 기존 앱을 지우지 않는다. 기기의 InDiary 기록이 모두 사라진다. 계측 테스트도 같은 이유로 개인 기기에서 실행하지 않는다.
 
 ### 11. 커밋하지 않는 파일

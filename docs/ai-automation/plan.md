@@ -560,6 +560,7 @@ GitHub Actions `concurrency`는 기본적으로 같은 그룹에 대기 중인 �
 | `docs/ai-automation/00-baseline.md` | 최초 기준선 측정 절차와 결과(기존 프로젝트만) |
 | `docs/ai-automation/skills.md` | 설치한 공식 skill의 출처·버전·목적·변경 이력 |
 | `docs/ai-automation/development-rules.md` | 코드 작성 규칙과 코드 리뷰 항목. 공통, 프레임워크, 프로젝트 부분으로 나눔 |
+| `docs/ai-automation/quality-standards.md` | 코드 변경이 통과해야 하는 검사와 기준값. 공통, 프레임워크, 프로젝트 부분으로 나눔 |
 | `docs/ai-automation/metrics/` | 측정 원본, 측정 스크립트, 테스트 데이터 |
 | `docs/adr/` | 프로젝트 결정 기록 |
 | `AGENTS.md` | 모든 코딩 Agent가 따르는 지침 |

@@ -15,7 +15,7 @@
 |---|---|
 | 커밋 | `850c3f86b0c886792c6679ab00d1124b103e721c` |
 | 버전 | 1.1.2 (versionCode 5) |
-| 태그 | `baseline-v1.1.2` (생성 필요: `git tag baseline-v1.1.2 850c3f8 && git push origin baseline-v1.1.2`) |
+| 태그 | `baseline-v1.1.2` |
 
 ## 2. 측정 환경 (측정 전에 기록)
 
@@ -200,7 +200,7 @@
 | 지표 | 단위 | 상태 | 중앙값 | 평균 | 표준편차 | 반복 | 원본 파일 | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | Clean build | s | measured | 14.03 | 14.25 | 1.10 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-clean-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon |
-| Incremental build (비 ABI) | s | measured | 2.11 | 2.19 | 0.38 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-incremental-non_abi-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 2.94→1.85s |
+| Incremental build (비 ABI) | s | measured | 2.11 | 2.18 | 0.38 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-incremental-non_abi-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 2.94→1.85s. 표기 정정: 평균 2.19 → 2.18(JSON 2184.86ms 기준), 2026-12-29 |
 | Incremental build (ABI) | s | measured | 2.72 | 2.84 | 0.35 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-incremental-abi-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 3.71→2.76s. 표기 정정: 표준편차 0.36 → 0.35(JSON 354.7ms 기준), 2026-12-20 |
 | No-op build | s | measured | 0.94 | 0.97 | 0.15 | 워밍업 2 + 측정 10 | `metrics/baseline-v1.1.2/2026-12-19-build-noop-001.json` | Mac14,2·JDK 21.0.10·Gradle 8.13, 빌드 캐시·configuration cache 미사용, warm daemon. 측정 1→10회차 감소 추세(워밍업 2회로 데몬·JVM·캐시 워밍업 미완료 추정, 3.1): 1.30→0.83s |
 | APK 크기 | MB | measured | 5.415 | 5.415 | 0 | 3 | `metrics/baseline-v1.1.2/2026-12-20-app-size-apk-001.json` | 서명 전 `app-release-unsigned.apk`, 5,414,539 bytes(MB=10⁶ bytes). 3회 SHA-256 동일(결정적) |

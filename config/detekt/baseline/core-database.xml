@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>InvalidPackageDeclaration:ExampleUnitTest.kt$package com.kguard.core.database</ID>
+    <ID>NewLineAtEndOfFile:DatabaseModule.kt$com.kguard.indiary.core.database.di.DatabaseModule.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.kguard.core.database.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:InDiaryDatabase.kt$com.kguard.indiary.core.database.database.InDiaryDatabase.kt</ID>
+    <ID>NewLineAtEndOfFile:InDiaryTypeConverters.kt$com.kguard.indiary.core.database.database.InDiaryTypeConverters.kt</ID>
+    <ID>NewLineAtEndOfFile:Memory.kt$com.kguard.indiary.core.database.entity.Memory.kt</ID>
+    <ID>NewLineAtEndOfFile:MemoryDAO.kt$com.kguard.indiary.core.database.dao.MemoryDAO.kt</ID>
+    <ID>NewLineAtEndOfFile:Person.kt$com.kguard.indiary.core.database.entity.Person.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonDAO.kt$com.kguard.indiary.core.database.dao.PersonDAO.kt</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+    <ID>WildcardImport:MemoryDAO.kt$import androidx.room.*</ID>
+    <ID>WildcardImport:PersonDAO.kt$import androidx.room.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
