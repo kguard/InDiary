@@ -21,7 +21,44 @@
       "Edit(/build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt)",
       "Edit(/build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt)",
       "Edit(/build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt)",
-      "Edit(/build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt)"
+      "Edit(/build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt)",
+      "Edit(/.claude/hooks/**)",
+      "Bash(adb *pm clear*)",
+      "Bash(adb *uninstall*)",
+      "Bash(./gradlew *connected*)",
+      "Bash(sh *gradlew *connected*)",
+      "Bash(bash *gradlew *connected*)"
+    ],
+    "deny": [
+      "Bash(./gradlew *--stop*)",
+      "Bash(sh *gradlew *--stop*)",
+      "Bash(bash *gradlew *--stop*)",
+      "Bash(gradle *--stop*)",
+      "Bash(pkill *)",
+      "Bash(killall *)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-changes.py || exit 1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-changes.py || exit 1",
+            "timeout": 300
+          }
+        ]
+      }
     ]
   }
 }

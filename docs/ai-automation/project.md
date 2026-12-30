@@ -58,7 +58,8 @@
 |---|---|---|
 | 에이전트 지침 | `AGENTS.md` | 모든 코딩 Agent가 따르는 지침 |
 | Claude Code 지침 진입점 | `CLAUDE.md` | `AGENTS.md` 가져오기 한 줄 |
-| Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙 |
+| Claude Code 권한 설정 | `.claude/settings.json` | 보호 문서와 기준 문서의 `ask` 규칙, 금지 명령(`deny`)과 확인받을 명령(`ask`), Hook 등록 |
+| 작업 중 자동 검사 | `.claude/hooks/` | 바뀐 내용을 검사하는 Hook. 이 프로젝트의 값은 `project_values.py` |
 | 개발 규칙 | `docs/ai-automation/development-rules.md` | 코드 작성 규칙과 코드 리뷰 항목 |
 | 품질 기준 | `docs/ai-automation/quality-standards.md` | 통과해야 하는 검사와 기준값 |
 | 품질 검사 설정 | `config/detekt/` | Detekt 규칙과 모듈별 기존 경고 목록 |
@@ -221,5 +222,5 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 0 | 완료 | 문서 5개(`plan.md`, `project.md`, `00-project-analysis.md`, `00-baseline.md`, ADR-0001) 저장소 반영, 기준 태그 `baseline-v1.1.2`(`850c3f8`) 생성, 기기 없이 하는 기준선 측정 완료(빌드 시간은 워밍업 10회 run1 채택, 앱 크기). 실기기 항목은 6단계에서 기준 커밋 측정 |
-| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업 중 공식 skill 검토·도입 완료: `testing-setup` 설치(`skills.md`). 개발 규칙 작성 완료: `development-rules.md`(코드 리뷰 항목 포함). 품질 기준 작성 완료: `quality-standards.md`, 검사 설정과 ADR-0004 추가, 기준 커밋을 새 설정으로 다시 측정(정적 분석 경고 124개, 순환 복잡도 합계 306, 라인 커버리지 0%, 중복률 12.06%, `00-baseline.md` 4절) |
+| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업(공식 skill, 공통 규칙과 기준) 완료: `testing-setup` skill 설치(`skills.md`), 개발 규칙 `development-rules.md`(코드 리뷰 항목 포함), 품질 기준 `quality-standards.md`, 검사 설정과 ADR-0004 추가, 기준 커밋을 새 설정으로 다시 측정(정적 분석 경고 124개, 순환 복잡도 합계 306, 라인 커버리지 0%, 중복률 12.06%, `00-baseline.md` 4절), 작업 중 자동 검사 Hook(`.claude/hooks/`, `quality-standards.md` 14절)과 금지 명령·확인받을 명령 권한 규칙 추가, Claude Code에서 Hook이 자동으로 실행되는 것 확인 |
 | 2~8 | 시작 전 | |

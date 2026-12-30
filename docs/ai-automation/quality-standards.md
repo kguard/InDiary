@@ -109,7 +109,7 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 | `UnusedPrivateMember` | `@Preview`나 미리보기용 어노테이션이 붙은 함수 제외 | 미리보기 함수는 코드에서 호출하지 않는다 |
 | `GlobalCoroutineUsage` | 켬(기본값은 꺼짐) | `GlobalScope`를 쓰지 않는다(`development-rules.md` 5절) |
 
-- `detekt` 태스크는 타입 정보 없이 코드를 분석한다. 그래서 `!!`를 찾는 `UnsafeCallOnNullableType`처럼 타입 정보가 필요한 규칙은 켜져 있어도 동작하지 않는다. `!!`는 리뷰에서 확인한다.
+- `detekt` 태스크는 타입 정보 없이 코드를 분석한다. 그래서 `!!`를 찾는 `UnsafeCallOnNullableType`처럼 타입 정보가 필요한 규칙은 켜져 있어도 동작하지 않는다. `!!`는 리뷰에서 확인한다. 작업 중 자동 검사가 있는 프로젝트는(3부) 거기서도 확인한다.
 - 같은 함수나 파일에 똑같은 내용의 경고가 이미 목록에 있으면, 하나 더 생겨도 새 경고로 나오지 않는다.
 - 이미 목록에 있는 긴 함수는 더 길어져도 새 경고로 나오지 않는다. 리뷰에서 확인한다.
 
@@ -169,6 +169,38 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 
 경고 수와 중복률 같은 측정값은 이 문서에 적지 않고, 기준 커밋의 측정값은 `00-baseline.md`에 기록한다.
 
+### 14. 작업 중 자동 검사(Claude Code Hook)
+
+Claude Code가 답을 마칠 때 `.claude/hooks/check-changes.py`가 이번 작업에서 바뀐 내용을 검사한다. 작업 중에 만든 커밋도 포함하고, 병합해 온 코드는 제외한다. 작업을 시작할 때 이미 있던 변경은 기억해 두고 제외하므로, 기존 코드와 개발자가 미리 고쳐 둔 코드의 위반은 알리지 않는다.
+
+| 파일(`.claude/hooks/`) | 내용 | 다른 프로젝트에서 |
+|---|---|---|
+| `check-changes.py` | 이번에 바꾼 내용을 가려내고 알리는 공통 검사 | 그대로 쓴다 |
+| `android_rules.py` | Kotlin과 Compose를 쓰는 안드로이드 규칙 | 해당하면 그대로 쓴다 |
+| `project_values.py` | 모듈, 경로, 이름 규칙, 명령 등 프로젝트 값 | 새로 작성한다 |
+
+| 검사 | 근거 |
+|---|---|
+| 검사 설정과 기존 경고 목록 변경 | 5절 |
+| 테스트를 지우거나 `@Test`를 없앰, 테스트를 끄는 `@Ignore` | 5절 |
+| 경고를 숨기는 표시(`@Suppress`, `tools:ignore` 등), 검사를 끄는 빌드 설정(`abortOnError = false` 등) | 5절 |
+| 인증 정보 파일과 비밀 키 | `AGENTS.md` 3절 |
+| 사전 출시 버전, 빌드 도구와 플랫폼 버전 변경 | `AGENTS.md` 4절 |
+| 앱 코드의 `!!`, `runBlocking`, `collectAsState()`, `private var`로 만든 `MutableStateFlow` | `development-rules.md` 5~7절 |
+| 화면 코드의 한글 문자열(예외 메시지와 로그 제외), 테마 밖의 색과 글자 모양 | `development-rules.md` 6절 |
+| 다른 모듈과 이름이 겹치는 리소스(`values`의 값과 `drawable`) | `development-rules.md` 11절 |
+| 문자열·이미지 리소스와 미리보기 함수의 이름 | `development-rules.md` 12절 |
+| DB 버전을 올리지 않은 스키마 변경, 스키마 JSON이나 마이그레이션 없이 올린 DB 버전, 추가한 항목의 생성자 기본값 | `development-rules.md` 14절 |
+| Kotlin 파일이 바뀌었으면 `detekt` | 11절 |
+
+- 위반이 있으면 Claude에게 알려 고치게 한다. 고치지 않고 다시 마치면 막지 않고 사용자에게 보여 준다. 사용자가 승인한 변경도 한 번은 알린다.
+- 작업하는 동안 개발자가 함께 고친 코드와, 그동안 다른 사람이 새로 만들어 받아 온 커밋은 Claude의 코드와 구분하지 못해 같이 검사한다. 작업이 중간에 끊기면 다음에 답을 마칠 때까지를 한 작업으로 본다.
+- Detekt는 파일 단위로 알린다. Claude와 개발자가 같은 파일을 고쳤으면 개발자가 만든 경고도 함께 나올 수 있다.
+- Claude가 바꾼 내용이 없으면 검사하지 않는다.
+- Hook은 작업을 돕는 검사이며 통과 조건이 아니다. 빌드, 테스트, 안드로이드 검사는 포함하지 않으므로 `development-rules.md` 3절에 따라 따로 실행한다.
+- 모듈 의존 관계는 이 Hook에서 보지 않는다. 11절의 모듈 의존 검사와 아키텍처 규칙 검사에서 확인한다.
+- Claude Code는 저장소의 최상위 폴더에서 시작한다. 하위 폴더에서 시작하면 Hook이 실행되지 않는다.
+
 ---
 
 ## 참고한 문서
@@ -177,4 +209,5 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 - Detekt 기존 경고 목록(baseline): https://detekt.dev/docs/1.23.8/introduction/baseline
 - Kover Gradle 플러그인: https://kotlin.github.io/kotlinx-kover/gradle-plugin/
 - Android Lint: https://developer.android.com/studio/write/lint
+- Claude Code Hook: https://code.claude.com/docs/en/hooks
 - PMD CPD: https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html
