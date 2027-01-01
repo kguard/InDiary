@@ -2,6 +2,7 @@
   "permissions": {
     "ask": [
       "Edit(/docs/ai-automation/quality-standards.md)",
+      "Edit(/docs/ai-automation/test-strategy.md)",
       "Edit(/docs/adr/0004-lint-and-duplication-tools.md)",
       "Edit(/config/detekt/**)",
       "Edit(/docs/ai-automation/plan.md)",

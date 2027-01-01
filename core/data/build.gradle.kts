@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kguard.android.library)
     alias(libs.plugins.kguard.android.hilt)
     alias(libs.plugins.kguard.android.room)
+    alias(libs.plugins.kguard.android.robolectric)
 }
 
 android {
@@ -15,6 +16,7 @@ dependencies {
     implementation(projects.core.model)
 
     implementation (libs.androidx.core.ktx)
+    testImplementation(projects.core.testing)
     testImplementation (libs.junit4)
     androidTestImplementation (libs.androidx.test.ext)
     androidTestImplementation (libs.androidx.test.espresso.core)

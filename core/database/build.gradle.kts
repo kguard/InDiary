@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kguard.android.library)
     alias(libs.plugins.kguard.android.hilt)
     alias(libs.plugins.kguard.android.room)
+    alias(libs.plugins.kguard.android.robolectric)
 }
 
 android {

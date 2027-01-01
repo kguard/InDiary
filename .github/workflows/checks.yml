@@ -1,0 +1,57 @@
+# docs/adr/0005-test-tools.md의 실행 위치와 docs/ai-automation/quality-standards.md 11절의 검사를 실행한다.
+name: 검사
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 같은 브랜치에 이어서 push하면 최신 커밋만 실행한다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: 빌드와 테스트
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # 한글 테스트 이름이 클래스 파일 이름에 들어간다.
+      LC_ALL: C.UTF-8
+    defaults:
+      run:
+        # bash로 지정하면 pipefail이 켜져, tee 앞의 Gradle이 실패해도 단계가 실패한다.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: 로그 폴더
+        run: mkdir -p build/check-logs
+      # 앞의 검사가 실패해도 나머지 검사를 실행해, 한 번의 실행으로 모든 결과를 본다.
+      - name: 컴파일
+        run: sh ./gradlew assembleDebug 2>&1 | tee build/check-logs/1-compile.log
+      - name: 테스트
+        if: ${{ !cancelled() }}
+        run: sh ./gradlew testDebugUnitTest :core:model:test --continue 2>&1 | tee build/check-logs/2-test.log
+      - name: 정적 분석
+        if: ${{ !cancelled() }}
+        run: sh ./gradlew detekt --continue 2>&1 | tee build/check-logs/3-detekt.log
+      - name: 안드로이드 검사
+        if: ${{ !cancelled() }}
+        run: sh ./gradlew lintDebug --continue 2>&1 | tee build/check-logs/4-lint.log
+      - name: 커버리지 측정
+        if: ${{ !cancelled() }}
+        run: sh ./gradlew :koverXmlReport :koverLog --continue 2>&1 | tee build/check-logs/5-coverage.log
+      - name: 결과 정리
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/summarize_checks.py

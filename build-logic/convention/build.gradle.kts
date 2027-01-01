@@ -67,6 +67,10 @@ gradlePlugin{
             id = "kguard.quality"
             implementationClass = "QualityConventionPlugin"
         }
+        register("androidRobolectric") {
+            id = "kguard.android.robolectric"
+            implementationClass = "AndroidRobolectricConventionPlugin"
+        }
 
     }
 }
