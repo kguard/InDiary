@@ -42,7 +42,8 @@ def problems(changes, project):
             yield path, n, message, lines.get(n, "").strip()
     yield from schema_problems(changes, project)
     yield from removed_tests(changes)
-    if any(path.endswith(".kt") for path in changes.added):
+    # 프로젝트 값에 Detekt 명령이 있을 때만 실행한다. CI에서만 실행하는 프로젝트는 적지 않는다
+    if hasattr(project, "DETEKT") and any(path.endswith(".kt") for path in changes.added):
         yield from detekt_problems(changes.added, project)
 
 

@@ -80,32 +80,32 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
   ```
 - `gradlew`는 저장소에 실행 권한 없이(100644) 커밋되어 있다. `./gradlew`가 권한 오류로 실패하면 `sh ./gradlew`로 실행한다. 파일 권한을 바꾸는 것은 빌드 설정 변경이므로 사용자 승인 없이 하지 않는다.
 - 빌드 캐시, configuration cache, 병렬 빌드는 켜져 있지 않다(`gradle.properties`). 데몬 힙은 `-Xmx2048m`이다.
-- 버전 관리 값(`project.md` 2절): 빌드 도구는 Gradle, AGP, Kotlin, KSP이고, 플랫폼 버전 설정은 minSdk 29, compileSdk 36, targetSdk 36이다. 이 값을 바꿔야 하면 의존성 규칙(`plan.md` 4.11)을 따른다. Kotlin과 KSP는 함께 바꿔야 하고(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP는 최소 Gradle 버전을 요구하며, Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 쓴다. 라이브러리의 minSdk 요구로 생기는 매니페스트 병합 오류는 `tools:overrideLibrary`로 우회하지 않는다.
+- 버전 관리 값(`project.md` 2절): 빌드 도구는 Gradle, AGP, Kotlin, KSP이고, 플랫폼 버전 설정은 minSdk 29, compileSdk 36, targetSdk 36이다. 이 값을 바꿔야 하면 의존성 규칙(`plan.md` 4.11)을 따른다. Kotlin과 KSP는 함께 바꿔야 하고(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP는 최소 Gradle 버전을 요구하며, Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 쓴다. Robolectric은 targetSdk를 지원하는 버전이어야 하고, `kotlinx-coroutines-test`는 `kotlinx-coroutines-android`와 같은 버전 참조(`version.ref = "kotlinxCoroutines"`)를 쓴다. 라이브러리의 minSdk 요구로 생기는 매니페스트 병합 오류는 `tools:overrideLibrary`로 우회하지 않는다.
 
 ### 7. 빌드·테스트 명령
 
-저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다. 정적 분석, 모듈 의존 검사, 커버리지 명령은 1단계 3번 작업에서 실행했다(결과는 ADR-0003). 1단계 4번 작업에서 Detekt와 Kover 설정을 바꾸고 안드로이드 검사를 추가한 뒤 debug 빌드, 단위 테스트(전체), `:core:model:test`, 정적 분석, 안드로이드 검사, 커버리지 측정과 판정 명령을 실행했고, 모두 성공했다.
+저장소 설정(`settings.gradle.kts`, 각 `build.gradle.kts`, `build-logic`)에서 확인한 명령이다. debug 빌드, release APK, release AAB, 단위 테스트(전체) 명령과 `:core:model:test`는 1단계 2번 작업에서 `2a5605a` 기준으로 `JAVA_HOME`을 JDK 21로 지정해 실행했고, 모두 성공했다. 단위 테스트(모듈) 명령은 따로 실행하지 않았고, 같은 태스크가 단위 테스트(전체) 실행에 포함되어 성공했다. 계측 테스트 명령은 실행하지 않아 결과를 확인하지 않았다. 정적 분석, 모듈 의존 검사, 커버리지 명령은 1단계 3번 작업에서 실행했다(결과는 ADR-0003). 1단계 4번 작업에서 Detekt와 Kover 설정을 바꾸고 안드로이드 검사를 추가한 뒤 debug 빌드, 단위 테스트(전체), `:core:model:test`, 정적 분석, 안드로이드 검사, 커버리지 측정과 판정 명령을 실행했고, 모두 성공했다. 1단계 5번 작업에서 회귀 테스트를 추가한 뒤 debug 빌드, 단위 테스트(전체), `:core:model:test`, 정적 분석, 안드로이드 검사, 커버리지 측정 명령을 GitHub Actions에서 실행했고, 모두 성공했다.
 
 | 목적 | 명령 | 비고 |
 |---|---|---|
 | debug 빌드 | `sh ./gradlew assembleDebug` | 검토용 빌드, 빌드 시간 측정 대상 |
 | release APK | `sh ./gradlew assembleRelease` | 서명 설정이 없어 `app-release-unsigned.apk` |
 | release AAB | `sh ./gradlew bundleRelease` | 서명 전 AAB |
-| 단위 테스트(전체) | `sh ./gradlew testDebugUnitTest` | JUnit4, kotlin-test. core:model은 JVM 모듈이라 이 태스크가 없음. :core:model:test로 실행 |
+| 단위 테스트(전체) | `sh ./gradlew testDebugUnitTest` | JUnit4, kotlin-test, Robolectric, Compose UI Test. core:model은 JVM 모듈이라 이 태스크가 없음. :core:model:test로 실행 |
 | 단위 테스트(모듈) | `sh ./gradlew :feature:memory:testDebugUnitTest` | 모듈 경로만 바꿔 사용 |
 | 계측 테스트 | `sh ./gradlew connectedDebugAndroidTest` | 연결된 기기·에뮬레이터 필요. 10절 확인 |
 | 정적 분석 | `sh ./gradlew detekt --continue` | Detekt. 기존 경고 목록(`config/detekt/baseline/`)에 없는 경고가 있으면 실패함 |
 | 안드로이드 검사 | `sh ./gradlew lintDebug --continue` | Android Lint. 오류가 있으면 실패함 |
 | 모듈 의존 검사 | `sh ./gradlew checkFeatureDependencies` | 지금은 9절의 현재 예외 때문에 실패함 |
 | 커버리지 측정 | `sh ./gradlew :koverXmlReport :koverLog` | Kover. 모듈을 합친 결과는 `build/reports/kover/report.xml` |
-| 커버리지 판정 | `sh ./gradlew :koverVerify` | 하한값은 1단계 5번 작업에서 정한다. 그 전에는 통과해도 의미가 없음 |
+| 커버리지 판정 | `sh ./gradlew :koverVerify` | 하한값(`quality-standards.md` 13절)보다 낮으면 실패함 |
 
 - 검사의 통과 조건은 `docs/ai-automation/quality-standards.md`를 따른다.
-- 개발자의 노트북에서는 빌드, 테스트, 앱을 실행하지 않는다. 커버리지 명령도 테스트를 실행하므로 포함한다. 1단계 5번 작업에서 만드는 GitHub Actions 워크플로로 실행하고(`test-strategy.md` 16절), 그 전에는 실행하지 않았다고 적는다.
-- 지금 테스트는 Android Studio가 자동 생성한 예제 테스트(`ExampleUnitTest`, `ExampleInstrumentedTest`)뿐이다.
+- 개발자의 노트북에서는 빌드, 테스트, 앱을 실행하지 않는다. 커버리지 명령도 테스트를 실행하므로 포함한다. 브랜치에 push하면 GitHub Actions 워크플로(`.github/workflows/checks.yml`)가 실행한다(`test-strategy.md` 16절). 아직 push하지 않았으면 실행하지 않았다고 적는다.
+- 회귀 테스트의 목록은 `docs/ai-automation/01-regression-tests.md`에 있다. `ExampleUnitTest`와 `ExampleInstrumentedTest`는 Android Studio가 자동 생성한 예제 테스트다.
 - 아키텍처 규칙 검사(Konsist)는 `app`의 테스트 의존성으로 추가되어 있다. 규칙 테스트는 1단계 7번 작업에서 작성한다.
-- Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.
-- `testing-setup` skill의 지시가 이 문서나 기준 문서와 다르면 이 문서와 기준 문서를 따른다. 커버리지는 JaCoCo가 아니라 Kover를 쓴다. Hilt 테스트 라이브러리는 `libs.versions.toml`의 `hilt` 버전을 쓴다. 스크린샷 테스트처럼 사전 출시 버전이 필요한 도구는 승인 없이 추가하지 않는다.
+- 화면과 DB 테스트는 기기 없이 Robolectric으로 실행하고, 단위 테스트 명령에 포함된다(ADR-0005). 화면 테스트가 있는 `feature:memory`와 `feature:person`은 release 단위 테스트를 실행하지 않는다.
+- `testing-setup` skill의 지시가 이 문서나 기준 문서와 다르면 이 문서와 기준 문서를 따른다. 커버리지는 JaCoCo가 아니라 Kover를 쓴다. Hilt 테스트 라이브러리는 쓰지 않는다(`test-strategy.md` 12절). 스크린샷 테스트처럼 사전 출시 버전이 필요한 도구는 승인 없이 추가하지 않는다.
 - 빌드 시간·앱 크기·코드 품질·커버리지 측정은 `docs/ai-automation/metrics/`의 스크립트로 한다(`00-baseline.md` 3.1, 3.2, 3.6).
 
 Gradle 데몬 운영(`project.md` 4절):
@@ -129,9 +129,10 @@ Gradle 데몬 운영(`project.md` 4절):
 | `core:model` | 도메인 모델(JVM 라이브러리) |
 | `core:common` | 공통 유틸 |
 | `core:network` | 비어 있음(네트워크 기능 없음) |
+| `core:testing` | 테스트에서만 쓰는 가짜 Repository와 가상 데이터. 앱에는 넣지 않음 |
 
-- 컨벤션 플러그인은 `build-logic/convention`에 있다(`kguard.android.application`, `kguard.android.library`, `kguard.android.feature` 등 9개).
-- `kguard.android.feature`는 모든 feature 모듈에 `core:model`, `core:ui`, `core:designsystem`, `core:data`, `core:common`, `core:domain`을 추가한다. 그래서 이 모듈들을 바꾸면 모든 feature에 영향을 준다(공통 모듈, `project.md` 4절).
+- 컨벤션 플러그인은 `build-logic/convention`에 있다(`kguard.android.application`, `kguard.android.library`, `kguard.android.feature` 등 10개).
+- `kguard.android.feature`는 모든 feature 모듈에 `core:model`, `core:ui`, `core:designsystem`, `core:data`, `core:common`, `core:domain`을 추가하고, `core:testing`은 `testImplementation`으로 추가한다. 그래서 이 모듈들을 바꾸면 모든 feature에 영향을 준다(공통 모듈, `project.md` 4절).
 - Room 스키마 JSON은 `core/database/schemas/`에 커밋한다. DB 스키마 변경 작업은 한 번에 하나만 하고, 마이그레이션은 사람 승인 대상이다.
 
 ### 9. 모듈 의존 규칙 (ADR-0001)
@@ -163,5 +164,5 @@ Gradle 데몬 운영(`project.md` 4절):
 형식: `[태그] 내용`
 
 - 내용은 한국어로, 무엇을 바꿨는지 한 줄로 쓴다. 필요하면 빈 줄 뒤에 본문을 쓴다.
-- 저장소에서 쓰는 태그: `[docs]`, `[refactor]`, `[compose]`, `[database]`, `[main]`, `[release]`, `[version update]`
+- 저장소에서 쓰는 태그: `[docs]`, `[refactor]`, `[compose]`, `[database]`, `[main]`, `[release]`, `[test]`, `[version update]`
 - 예: `[docs] 0단계 기준선 측정 결과 추가`, `[database] Room 스키마 v6 추가`

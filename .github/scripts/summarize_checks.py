@@ -15,16 +15,17 @@ MAX_LINE = 300
 
 
 def test_results():
-    """(모듈, 전체 수, 걸린 시간(ms), 실패 목록)을 모듈마다 돌려준다."""
+    """모듈마다 전체 수, 실행하지 않은 수, 걸린 시간(ms), 실패 목록을 돌려준다."""
     modules = {}
     for task in TEST_TASKS:
         for path in ROOT.glob(f"**/build/test-results/{task}/*.xml"):
             module = str(path.relative_to(ROOT)).split("/build/")[0]
             suite = ET.parse(path).getroot()
-            result = modules.setdefault(module, {"total": 0, "ms": 0, "failures": []})
+            result = modules.setdefault(module, {"total": 0, "skipped": 0, "ms": 0, "failures": []})
             result["ms"] += round(float(suite.get("time", "0").replace(",", "")) * 1000)
             for case in suite.iter("testcase"):
                 result["total"] += 1
+                result["skipped"] += case.find("skipped") is not None
                 problem = case.find("failure")
                 if problem is None:
                     problem = case.find("error")
@@ -76,8 +77,9 @@ def main():
     modules = test_results()
     total = sum(result["total"] for result in modules.values())
     failures = [failure for result in modules.values() for failure in result["failures"]]
+    skipped = sum(result["skipped"] for result in modules.values())
     overview = [
-        f"테스트 {total}개 중 {total - len(failures)}개 통과, {len(failures)}개 실패",
+        f"테스트 {total}개 중 {total - len(failures) - skipped}개 통과, {len(failures)}개 실패, {skipped}개 실행 안 함",
         f"테스트 실행 시간 {sum(result['ms'] for result in modules.values()):,}ms(debug, 컴파일 제외)",
         f"줄 커버리지 {coverage()}",
     ]

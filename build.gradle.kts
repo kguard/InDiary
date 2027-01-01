@@ -76,6 +76,12 @@ kover {
                 )
             }
         }
+        // 줄 커버리지 하한값(docs/ai-automation/quality-standards.md 13절)
+        verify {
+            rule {
+                minBound(28)
+            }
+        }
     }
 }
 

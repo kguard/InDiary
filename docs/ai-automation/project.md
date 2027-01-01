@@ -17,7 +17,7 @@
 | 기준 커밋 | `850c3f86b0c886792c6679ab00d1124b103e721c` |
 | 기준 태그 | `baseline-v1.1.2`(`850c3f8`) |
 | 빌드 환경 | AGP 8.11.1, Kotlin 2.1.20, Gradle 8.13, minSdk 29, compileSdk 36, targetSdk 36 |
-| 모듈 | 11개: `app`, `core:{common, data, database, designsystem, domain, model, network, ui}`, `feature:{memory, person}`. 컨벤션 플러그인 9개(`build-logic`) |
+| 모듈 | 12개: `app`, `core:{common, data, database, designsystem, domain, model, network, testing, ui}`, `feature:{memory, person}`. 컨벤션 플러그인 10개(`build-logic`) |
 
 상세 현황은 `00-project-analysis.md`를 따른다.
 
@@ -31,13 +31,14 @@
 |---|---|---|---|
 | 작업 실행 | 빌드 | Gradle (`./gradlew assembleDebug`: 검토용 debug 빌드·빌드 시간 측정, `./gradlew assembleRelease`, `./gradlew bundleRelease`) | 사용 중 |
 | 작업 실행 | 배포 | Fastlane, Google Play Developer API | 도입 예정(7단계) |
-| 판정 | 단위 테스트 | JUnit4, kotlin-test | 사용 중(템플릿 테스트만 있음) |
-| 판정 | Compose UI 테스트 | Robolectric + Compose UI Test | 도입 예정(1단계) |
+| 판정 | 단위 테스트 | JUnit4, kotlin-test, `kotlinx-coroutines-test`. DB 테스트는 Robolectric (ADR-0005) | 사용 중 |
+| 판정 | Compose UI 테스트 | Robolectric + Compose UI Test (ADR-0005) | 사용 중 |
 | 판정 | 정적 분석 | Detekt | 사용 중 |
 | 판정 | 안드로이드 검사 | Android Lint (ADR-0004) | 사용 중 |
 | 판정 | 아키텍처 규칙 검사 | Konsist (계층·패키지 import 규칙) | 의존성만 추가됨(규칙 테스트는 1단계 7번 작업) |
 | 판정 | 모듈 의존 검사 | Gradle 검사 태스크(외부 플러그인 없이 직접 작성, ADR-0003) | 사용 중(`checkFeatureDependencies`) |
-| 판정 | 커버리지 | Kover | 사용 중(하한값은 1단계 5번 작업에서 정함) |
+| 판정 | 커버리지 | Kover | 사용 중(하한값은 `quality-standards.md` 13절) |
+| 판정 | 검사 실행 | GitHub Actions 워크플로 `.github/workflows/checks.yml` (ADR-0005) | 사용 중(push할 때 실행) |
 | 운영 | 오류 수집 | Firebase Crashlytics (Firebase MCP 서버로 조회) | 도입 예정(7단계) |
 | 운영 | 기능 비활성화 | Firebase Remote Config | 도입 예정(7단계) |
 
@@ -47,7 +48,7 @@
 |---|---|
 | 빌드 도구 | Gradle, AGP, Kotlin, KSP |
 | 플랫폼 버전 설정 | minSdk 29, compileSdk 36, targetSdk 36 |
-| 함께 올려야 하는 조합 | Kotlin과 KSP(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP와 Gradle(AGP가 최소 Gradle 버전을 요구함). Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 써서 함께 바뀜 |
+| 함께 올려야 하는 조합 | Kotlin과 KSP(KSP 버전 `2.1.20-2.0.1`에 Kotlin 버전이 들어 있음), AGP와 Gradle(AGP가 최소 Gradle 버전을 요구함). Compose 컴파일러 플러그인은 Kotlin과 같은 버전 참조(`version.ref = "kotlin"`)를 써서 함께 바뀜. targetSdk와 Robolectric(targetSdk를 지원하는 버전이어야 함). `kotlinx-coroutines-android`와 `kotlinx-coroutines-test`는 같은 버전 참조(`version.ref = "kotlinxCoroutines"`)를 써서 함께 바뀜 |
 | 우회 금지 설정 | `tools:overrideLibrary`(라이브러리의 minSdk 요구로 생기는 매니페스트 병합 오류를 무시하는 설정) |
 
 기준 문서와 검사 설정 경로(`plan.md` 7.1):
@@ -64,13 +65,15 @@
 | 품질 기준 | `docs/ai-automation/quality-standards.md` | 통과해야 하는 검사와 기준값 |
 | 테스트 전략 | `docs/ai-automation/test-strategy.md` | 테스트를 만드는 때와 방법, 테스트 도구 |
 | 품질 검사 설정 | `config/detekt/` | Detekt 규칙과 모듈별 기존 경고 목록 |
-| 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기와 제외 대상 |
+| 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기와 제외 대상, 커버리지 하한값 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt` | Detekt와 Kover 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt` | 앱 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt` | 안드로이드 라이브러리 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt` | JVM 라이브러리 모듈에 `kguard.quality` 적용 |
+| 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidRobolectricConventionPlugin.kt` | Robolectric 적용, 화면 테스트가 있는 모듈의 release 단위 테스트를 실행하지 않는 설정 |
+| CI 워크플로 | `.github/` | push할 때 검사를 실행하는 워크플로(`workflows/checks.yml`)와 결과를 정리하는 스크립트 |
 
-나머지 기준 문서(요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
+나머지 기준 문서(요구사항 명세 양식)와 새로 만드는 검사 설정은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
 
 ---
 
@@ -113,7 +116,7 @@
 
 | 규칙 | InDiary 값 |
 |---|---|
-| 공통 모듈 | `core:common`, `core:model`, `core:domain`, `core:data`, `core:ui`, `core:designsystem`. feature 컨벤션 플러그인이 이 모듈들을 모든 feature 모듈에 추가하므로, 바꾸면 모든 기능에 영향을 준다. `core:database`는 아래 DB 스키마 규칙을 따르고, `core:network`는 비어 있어 제외 |
+| 공통 모듈 | `core:common`, `core:model`, `core:domain`, `core:data`, `core:ui`, `core:designsystem`. feature 컨벤션 플러그인이 이 모듈들을 모든 feature 모듈에 추가하므로, 바꾸면 모든 기능에 영향을 준다. `core:testing`은 모든 feature 모듈의 테스트에 추가되므로, 바꾸면 모든 feature의 테스트에 영향을 준다. `core:database`는 아래 DB 스키마 규칙을 따르고, `core:network`는 비어 있어 제외 |
 | feature 간 의존 | `feature:person`이 `feature:memory`에 의존한다. ADR-0001 적용 전까지 `feature:memory` 변경 작업과 `feature:person` 작업은 순차 실행한다 |
 | DB 스키마 | `core:database`의 Room 스키마 |
 | 빌드 설정 | `build-logic`, `gradle/libs.versions.toml`, `settings.gradle.kts`, `gradle.properties` |
@@ -223,5 +226,5 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 단계 | 상태 | 내용 |
 |---|---|---|
 | 0 | 완료 | 문서 5개(`plan.md`, `project.md`, `00-project-analysis.md`, `00-baseline.md`, ADR-0001) 저장소 반영, 기준 태그 `baseline-v1.1.2`(`850c3f8`) 생성, 기기 없이 하는 기준선 측정 완료(빌드 시간은 워밍업 10회 run1 채택, 앱 크기). 실기기 항목은 6단계에서 기준 커밋 측정 |
-| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업(공식 skill, 공통 규칙과 기준) 완료: `testing-setup` skill 설치(`skills.md`), 개발 규칙 `development-rules.md`(코드 리뷰 항목 포함), 품질 기준 `quality-standards.md`, 검사 설정과 ADR-0004 추가, 기준 커밋을 새 설정으로 다시 측정(정적 분석 경고 124개, 순환 복잡도 합계 306, 라인 커버리지 0%, 중복률 12.06%, `00-baseline.md` 4절), 작업 중 자동 검사 Hook(`.claude/hooks/`, `quality-standards.md` 14절)과 금지 명령·확인받을 명령 권한 규칙 추가, Claude Code에서 Hook이 자동으로 실행되는 것 확인 |
+| 1 | 진행 중 | 1번 작업(AI 실행 환경) 완료: `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, 기준 문서와 검사 설정 경로 기록. 2번 작업(빌드 확인) 완료: `assembleDebug`, `assembleRelease`, `bundleRelease`, `testDebugUnitTest`, `:core:model:test` 실행 성공. `connectedDebugAndroidTest`는 이번 확인에서 제외해 실행하지 않음. 기준 커밋(`850c3f8`) 대신 `main`(`2a5605a`)에서 실행했고, 두 커밋의 차이는 `docs/`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`과 Room 스키마 `6.json`뿐. 3번 작업(품질 도구 도입) 완료: Detekt, Konsist, 모듈 의존 검사, Kover 추가(ADR-0003), 검사 설정 경로 기록, 기준 커밋 측정(정적 분석 경고 213개, 순환 복잡도 합계 306, 라인 커버리지 0%, `00-baseline.md` 4절). 4번 작업(공식 skill, 공통 규칙과 기준) 완료: `testing-setup` skill 설치(`skills.md`), 개발 규칙 `development-rules.md`(코드 리뷰 항목 포함), 품질 기준 `quality-standards.md`, 검사 설정과 ADR-0004 추가, 기준 커밋을 새 설정으로 다시 측정(정적 분석 경고 124개, 순환 복잡도 합계 306, 라인 커버리지 0%, 중복률 12.06%, `00-baseline.md` 4절), 작업 중 자동 검사 Hook(`.claude/hooks/`, `quality-standards.md` 14절)과 금지 명령·확인받을 명령 권한 규칙 추가, Claude Code에서 Hook이 자동으로 실행되는 것 확인. 5번 작업(회귀 테스트) 완료: 테스트 전략 `test-strategy.md`, ADR-0005, 회귀 테스트 64개와 `core:testing` 모듈, GitHub Actions 워크플로 `.github/workflows/checks.yml` 추가. 앱 코드를 74곳에서 틀리게 바꿔 테스트 64개가 모두 잘못을 찾는 것 확인. 줄 커버리지 0% → 28.4%(`01-regression-tests.md` 3절), 하한값 28%. 정적 분석을 GitHub Actions에서 실행하므로 Hook에서 Detekt를 뺌 |
 | 2~8 | 시작 전 | |

@@ -148,7 +148,7 @@ DB 업데이트:
 
 ### 15. 도구
 
-버전은 `gradle/libs.versions.toml`에서 관리하고(kotlin-test는 Kotlin 버전을 따른다), 선택 이유는 ADR-0005에 적는다. 저장소에 없는 도구는 1단계 5번 작업에서 추가한다.
+버전은 `gradle/libs.versions.toml`에서 관리하고(kotlin-test는 Kotlin 버전을 따른다), 선택 이유는 ADR-0005에 적는다.
 
 | 도구 | 쓰는 곳 |
 |---|---|
@@ -163,7 +163,7 @@ DB 업데이트:
 
 | 위치 | 내용 |
 |---|---|
-| `core:testing` | 여러 모듈이 함께 쓰는 가짜 Repository, 예시 데이터, `Dispatchers.Main`을 바꾸는 규칙. `testImplementation`으로만 추가하고 앱에는 넣지 않는다. 1단계 5번 작업에서 만든다 |
+| `core:testing` | 여러 모듈이 함께 쓰는 가짜 Repository, 예시 데이터, `Dispatchers.Main`을 바꾸는 규칙. `testImplementation`으로만 추가하고 앱에는 넣지 않는다 |
 | 각 모듈의 `src/test` | 그 모듈의 테스트. 대상 클래스와 같은 패키지에 둔다 |
 | `app`의 `src/test` | 모든 모듈을 검사하는 아키텍처 규칙 테스트(Konsist, ADR-0003). 1단계 7번 작업에서 만든다 |
 

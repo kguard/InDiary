@@ -122,6 +122,7 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 | 데이터 바인딩이 만든 클래스 | `BR`, `DataBinderMapperImpl` |
 | 빌드가 만든 클래스 | `BuildConfig` |
 | 미리보기 함수 | `@Preview`나 미리보기용 어노테이션이 붙은 함수 |
+| 테스트에서만 쓰는 모듈 | 가짜 구현과 가상 데이터를 둔 모듈. 앱에 들어가지 않는다 |
 
 - `RepositoryImpl`처럼 직접 쓴 구현 클래스는 제외하지 않는다.
 - `ComposableSingletons`는 제외하지 않는다. 이름은 컴파일러가 붙이지만 직접 쓴 화면 코드가 들어 있다.
@@ -129,7 +130,7 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 
 ### 10. 중복률
 
-- 앱 코드(`src/main`의 Kotlin)에서 100토큰 이상 같은 부분을 중복으로 본다.
+- 앱 코드(`src/main`의 Kotlin)에서 100토큰 이상 같은 부분을 중복으로 본다. 테스트에서만 쓰는 모듈은 뺀다.
 - 여러 중복에 포함된 줄은 한 번만 센다. 전체 줄에는 빈 줄과 주석도 포함한다.
 
 ---
@@ -144,11 +145,12 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 | 테스트 | `sh ./gradlew testDebugUnitTest :core:model:test` | 지금 |
 | 정적 분석 | `sh ./gradlew detekt --continue` | 지금 |
 | 안드로이드 검사 | `sh ./gradlew lintDebug --continue` | 지금 |
-| 커버리지 | 측정: `sh ./gradlew :koverXmlReport :koverLog`<br>판정: `sh ./gradlew :koverVerify` | 1단계 5번 작업에서 하한값을 정한 뒤 |
+| 커버리지 | 측정: `sh ./gradlew :koverXmlReport :koverLog`<br>판정: `sh ./gradlew :koverVerify` | 지금 |
 | 모듈 의존 검사 | `sh ./gradlew checkFeatureDependencies` | 1단계 7번 작업 뒤. 지금은 ADR-0001의 현재 예외 때문에 실패함 |
 | 아키텍처 규칙 검사 | 테스트에 포함 | 1단계 7번 작업에서 규칙 테스트를 작성한 뒤 |
 
-- 병합 전에 자동으로 실행하는 CI는 2단계에서 만든다. 그 전에는 1단계 5번 작업에서 만드는 GitHub Actions 워크플로(ADR-0005)로 실행하고 결과를 적는다(`development-rules.md` 3절).
+- 병합 전에 자동으로 실행하는 CI는 2단계에서 만든다. 그 전에는 브랜치에 push해 GitHub Actions 워크플로(`.github/workflows/checks.yml`, ADR-0005)로 실행하고 결과를 적는다(`development-rules.md` 3절).
+- 워크플로는 통과 조건으로 쓰는 시점이 "지금"인 검사를 모두 실행한다.
 - 적용 시점이 되지 않은 검사는 결과만 적는다.
 - 2절의 값은 `docs/ai-automation/metrics/measure-quality.sh`로 잰다. 경고 수는 기존 경고 목록을 적용하지 않고 센다.
 
@@ -157,15 +159,17 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 | 설정 | 위치 |
 |---|---|
 | Detekt 규칙 | `config/detekt/detekt.yml` |
-| Detekt 기존 경고 목록 | `config/detekt/baseline/`(모듈마다 파일 하나) |
+| Detekt 기존 경고 목록 | `config/detekt/baseline/`(모듈마다 파일 하나. 1단계 5번 작업에서 새로 만든 `core:testing`은 목록을 만들지 않음) |
 | Detekt 적용 | `QualityConventionPlugin.kt` |
-| 커버리지 제외 대상과 하한값 | 루트 `build.gradle.kts` |
+| 커버리지 제외 대상과 하한값 | 루트 `build.gradle.kts`. 테스트에서만 쓰는 `core:testing`은 합치는 모듈 목록에 넣지 않음 |
+| Robolectric 적용, release 단위 테스트를 실행하지 않는 범위 | `AndroidRobolectricConventionPlugin.kt` |
+| 검사를 실행하는 워크플로 | `.github/workflows/checks.yml` |
 
 이 프로젝트의 미리보기용 어노테이션은 `ThemePreviews`다.
 
 ### 13. 커버리지 하한값
 
-아직 없음. 1단계 5번 작업에서 정한다.
+줄 커버리지 28%. 1단계 5번 작업에서 회귀 테스트를 추가한 뒤 측정한 값에서 소수점 아래를 버렸다(`01-regression-tests.md` 3절).
 
 경고 수와 중복률 같은 측정값은 이 문서에 적지 않고, 기준 커밋의 측정값은 `00-baseline.md`에 기록한다.
 
@@ -191,13 +195,11 @@ Claude Code가 답을 마칠 때 `.claude/hooks/check-changes.py`가 이번 작�
 | 다른 모듈과 이름이 겹치는 리소스(`values`의 값과 `drawable`) | `development-rules.md` 11절 |
 | 문자열·이미지 리소스와 미리보기 함수의 이름 | `development-rules.md` 12절 |
 | DB 버전을 올리지 않은 스키마 변경, 스키마 JSON이나 마이그레이션 없이 올린 DB 버전, 추가한 항목의 생성자 기본값 | `development-rules.md` 14절 |
-| Kotlin 파일이 바뀌었으면 `detekt` | 11절 |
 
 - 위반이 있으면 Claude에게 알려 고치게 한다. 고치지 않고 다시 마치면 막지 않고 사용자에게 보여 준다. 사용자가 승인한 변경도 한 번은 알린다.
 - 작업하는 동안 개발자가 함께 고친 코드와, 그동안 다른 사람이 새로 만들어 받아 온 커밋은 Claude의 코드와 구분하지 못해 같이 검사한다. 작업이 중간에 끊기면 다음에 답을 마칠 때까지를 한 작업으로 본다.
-- Detekt는 파일 단위로 알린다. Claude와 개발자가 같은 파일을 고쳤으면 개발자가 만든 경고도 함께 나올 수 있다.
 - Claude가 바꾼 내용이 없으면 검사하지 않는다.
-- Hook은 작업을 돕는 검사이며 통과 조건이 아니다. 빌드, 테스트, 안드로이드 검사는 포함하지 않으므로 `development-rules.md` 3절에 따라 따로 실행한다.
+- Hook은 작업을 돕는 검사이며 통과 조건이 아니다. 빌드, 테스트, 정적 분석, 안드로이드 검사는 포함하지 않으므로 `development-rules.md` 3절에 따라 따로 실행한다(11절).
 - 모듈 의존 관계는 이 Hook에서 보지 않는다. 11절의 모듈 의존 검사와 아키텍처 규칙 검사에서 확인한다.
 - Claude Code는 저장소의 최상위 폴더에서 시작한다. 하위 폴더에서 시작하면 Hook이 실행되지 않는다.
 

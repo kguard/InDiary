@@ -49,9 +49,9 @@ jobs:
       - name: 안드로이드 검사
         if: ${{ !cancelled() }}
         run: sh ./gradlew lintDebug --continue 2>&1 | tee build/check-logs/4-lint.log
-      - name: 커버리지 측정
+      - name: 커버리지
         if: ${{ !cancelled() }}
-        run: sh ./gradlew :koverXmlReport :koverLog --continue 2>&1 | tee build/check-logs/5-coverage.log
+        run: sh ./gradlew :koverXmlReport :koverLog :koverVerify --continue 2>&1 | tee build/check-logs/5-coverage.log
       - name: 결과 정리
         if: ${{ !cancelled() }}
         run: python3 .github/scripts/summarize_checks.py
