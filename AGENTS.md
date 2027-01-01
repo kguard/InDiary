@@ -12,6 +12,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 - `docs/ai-automation/project.md`: 프로젝트 적용 문서
 - `docs/ai-automation/development-rules.md`: 코드 작성 규칙과 코드 리뷰 항목
 - `docs/ai-automation/quality-standards.md`: 통과해야 하는 검사와 기준값
+- `docs/ai-automation/test-strategy.md`: 테스트를 만드는 때와 방법, 테스트 도구
 - `docs/adr/`: 결정 기록(ADR)
 
 ### 2. 보호 문서 (`plan.md` 7.1 요약)
@@ -100,6 +101,7 @@ InDiary는 사람과 추억을 기록하는 안드로이드 앱(Kotlin, Jetpack 
 | 커버리지 판정 | `sh ./gradlew :koverVerify` | 하한값은 1단계 5번 작업에서 정한다. 그 전에는 통과해도 의미가 없음 |
 
 - 검사의 통과 조건은 `docs/ai-automation/quality-standards.md`를 따른다.
+- 개발자의 노트북에서는 빌드, 테스트, 앱을 실행하지 않는다. 커버리지 명령도 테스트를 실행하므로 포함한다. 1단계 5번 작업에서 만드는 GitHub Actions 워크플로로 실행하고(`test-strategy.md` 16절), 그 전에는 실행하지 않았다고 적는다.
 - 지금 테스트는 Android Studio가 자동 생성한 예제 테스트(`ExampleUnitTest`, `ExampleInstrumentedTest`)뿐이다.
 - 아키텍처 규칙 검사(Konsist)는 `app`의 테스트 의존성으로 추가되어 있다. 규칙 테스트는 1단계 7번 작업에서 작성한다.
 - Robolectric Compose UI 테스트는 1단계에서 도입한다. 아직 저장소에 없으므로 해당 명령을 쓰지 않는다.

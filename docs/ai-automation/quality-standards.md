@@ -10,7 +10,7 @@
 
 - 1부와 2부에는 특정 프로젝트의 이름, 모듈, 클래스를 적지 않는다.
 - 기준 문서이므로 사용자의 명시적 승인 후 변경한다(`plan.md` 7.1).
-- 코드 작성 규칙은 `development-rules.md`, 테스트 작성 방법은 `test-strategy.md`를 따른다(`test-strategy.md`는 `plan.md` 1단계에서 작성).
+- 코드 작성 규칙은 `development-rules.md`, 테스트 작성 방법은 `test-strategy.md`를 따른다.
 
 ---
 
@@ -148,7 +148,7 @@ Android Lint 오류가 이미 있으면 Lint의 baseline 파일로 목록을 만
 | 모듈 의존 검사 | `sh ./gradlew checkFeatureDependencies` | 1단계 7번 작업 뒤. 지금은 ADR-0001의 현재 예외 때문에 실패함 |
 | 아키텍처 규칙 검사 | 테스트에 포함 | 1단계 7번 작업에서 규칙 테스트를 작성한 뒤 |
 
-- 병합 전에 자동으로 실행하는 CI는 2단계에서 만든다. 그 전에는 작업한 쪽이 실행하고 결과를 적는다(`development-rules.md` 3절).
+- 병합 전에 자동으로 실행하는 CI는 2단계에서 만든다. 그 전에는 1단계 5번 작업에서 만드는 GitHub Actions 워크플로(ADR-0005)로 실행하고 결과를 적는다(`development-rules.md` 3절).
 - 적용 시점이 되지 않은 검사는 결과만 적는다.
 - 2절의 값은 `docs/ai-automation/metrics/measure-quality.sh`로 잰다. 경고 수는 기존 경고 목록을 적용하지 않고 센다.
 

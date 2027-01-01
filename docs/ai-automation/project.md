@@ -62,6 +62,7 @@
 | 작업 중 자동 검사 | `.claude/hooks/` | 바뀐 내용을 검사하는 Hook. 이 프로젝트의 값은 `project_values.py` |
 | 개발 규칙 | `docs/ai-automation/development-rules.md` | 코드 작성 규칙과 코드 리뷰 항목 |
 | 품질 기준 | `docs/ai-automation/quality-standards.md` | 통과해야 하는 검사와 기준값 |
+| 테스트 전략 | `docs/ai-automation/test-strategy.md` | 테스트를 만드는 때와 방법, 테스트 도구 |
 | 품질 검사 설정 | `config/detekt/` | Detekt 규칙과 모듈별 기존 경고 목록 |
 | 품질 검사 설정 | `build.gradle.kts`(루트) | 모듈 의존 검사 태스크, 모듈별 커버리지 합치기와 제외 대상 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/QualityConventionPlugin.kt` | Detekt와 Kover 적용 |
@@ -69,7 +70,7 @@
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt` | 안드로이드 라이브러리 모듈에 `kguard.quality` 적용 |
 | 품질 검사 설정 | `build-logic/convention/src/main/kotlin/JvmLibraryConventionPlugin.kt` | JVM 라이브러리 모듈에 `kguard.quality` 적용 |
 
-나머지 기준 문서(테스트 전략, 요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
+나머지 기준 문서(요구사항 명세 양식)와 검사 설정(품질 검사 설정, CI 워크플로)은 만들 때 이 표와 `.claude/settings.json`의 `ask` 규칙에 함께 추가한다.
 
 ---
 
@@ -167,7 +168,7 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
 | 사진 | 사진 선택, 첨부, 목록·상세 화면 표시 |
 | 사람 상세 화면 | 추억 탭 목록 표시, 카드 클릭·밀기 동작 |
 | 권한 | 앱이 권한을 요청하는 기능이면 요청 화면과 거부했을 때 동작 |
-| DB 마이그레이션 | 이전 버전에서 기록한 데이터가 업데이트 후 유지되는지 |
+| DB 마이그레이션 | DB 업데이트 테스트의 결과와, 마이그레이션에 쓴 SQL이 최소 지원 OS에서 지원되는지 확인한 결과(`test-strategy.md` 14절)를 보고 승인 |
 | 백업 | `allowBackup="true"` 상태에서 백업·복원 후 데이터 유지(백업 관련 설정을 바꿀 때) |
 
 검토용 빌드 설치:
@@ -199,10 +200,10 @@ GitHub 기능 사용 가능 여부(공개 저장소, 개인 계정 소유 기준
    2. 개발 규칙: `docs/ai-automation/development-rules.md`에 정한다. 코드 리뷰 항목을 포함한다(6절).
    3. 품질 기준: `docs/ai-automation/quality-standards.md`에 정한다. ADR-0003에서 정하지 않은 Detekt 기준선(baseline)과 검사 기준값, 커버리지 기준값과 생성 코드 제외 여부, Android Lint 사용 여부, 중복률 측정 도구를 포함한다. Detekt나 Kover 설정을 바꾸면 기준 커밋을 새 설정으로 다시 측정해 별도 기준선으로 추가한다(`plan.md` 6.4).
    4. Hooks: 개발 규칙과 품질 기준에서 자동으로 확인할 항목을 정하고 Claude Code hook으로 만든다.
-5. **회귀 테스트**: 먼저 테스트 전략을 `docs/ai-automation/test-strategy.md`에 정한다. 그다음 ADR-0001로 바뀌는 화면(`PersonDetailScreen`, `MemoryMainScreen`)의 Robolectric Compose UI 테스트와 domain·data 단위 테스트를 작성한다. 리팩터링 전에 통과해야 한다.
+5. **회귀 테스트**: 먼저 테스트 전략을 `docs/ai-automation/test-strategy.md`에 정한다. 그다음 ADR-0001로 바뀌는 화면(`PersonDetailScreen`, `MemoryMainScreen`)의 Robolectric Compose UI 테스트, 두 화면의 ViewModel 테스트, domain·data 테스트, DB 업데이트 테스트를 작성한다. 테스트 목록과 결과는 `docs/ai-automation/01-regression-tests.md`에 적는다. 테스트는 이 작업에서 만드는 GitHub Actions 워크플로로 실행한다(ADR-0005). 리팩터링 전에 통과해야 한다. 테스트를 갖춘 뒤 커버리지를 측정해 하한값을 정한다(`quality-standards.md` 4절).
 6. **사용하지 않는 설정 제거와 정리**: viewBinding, dataBinding, Safe Args 플러그인, navigation-fragment·ui, feature 컨벤션의 livedata, `libs.versions.toml`에서 쓰지 않는 항목(`androidx.metrics`, `android-tools-common`)을 하나씩 제거하며 빌드와 회귀 테스트 통과를 확인한다. `00-project-analysis.md` 6절의 나머지 1단계 항목(빈 `core:network`와 등록되지 않은 `core/core` 정리 여부 결정, `.gitignore`에 `.DS_Store` 추가, `READ_MEDIA_AUDIO` 사용처 확인)과 debug 빌드 `applicationIdSuffix` 추가(6절)도 이 단계에서 처리한다. 이 중 1~2개는 개발자가 자동화 없이 직접 진행하고 `00-baseline.md` 3.7에 기록한다. 어떤 항목으로 할지는 이 작업을 시작할 때 정한다.
-7. **ADR-0001 적용**: `MemoryMainScreen`의 목록 부분과 `MemoryDeleteDialog`를 `core:ui`로 옮기고 `feature:person` → `feature:memory` 의존을 제거한다. Konsist와 모듈 의존 검사로 규칙을 고정한다. Konsist 테스트가 Gradle의 최신 상태 판단(up-to-date)으로 생략되지 않게 할 방법도 정한다(ADR-0003).
-8. **비교 측정**: 먼저 측정 기록 형식을 통일한다(`plan.md` 6.6). `make-records.py`에 고정된 버전과 기준선 구분을 측정 대상에 맞게 기록하도록 고친다. 그다음 기준선에서 측정한 항목을 같은 절차로 측정해 비교하고 기록한다. 실기기 항목은 기준 커밋을 측정한 경우에만 비교한다. ADR-0001 변경 전후 빌드 시간과 테스트 결과 비교도 함께 기록한다.
+7. **ADR-0001 적용**: `MemoryMainScreen`의 목록 부분과 `MemoryDeleteDialog`를 해당 테스트와 함께 `core:ui`로 옮기고 `feature:person` → `feature:memory` 의존을 제거한다. Konsist와 모듈 의존 검사로 규칙을 고정한다. Konsist 테스트가 Gradle의 최신 상태 판단(up-to-date)으로 생략되지 않게 할 방법도 정한다(ADR-0003).
+8. **비교 측정**: 먼저 측정 기록 형식을 통일한다(`plan.md` 6.6). `make-records.py`에 고정된 버전과 기준선 구분을 측정 대상에 맞게 기록하도록 고친다. `measure-quality.sh`는 앱 코드가 아닌 `core:testing`을 경고 수, 복잡도, 중복률에서 빼고, 맥이 아닌 GitHub Actions에서도 실행되도록 고친다. 그다음 기준선에서 측정한 항목을 같은 절차로 측정해 비교하고 기록한다. 실기기 항목은 기준 커밋을 측정한 경우에만 비교한다. ADR-0001 변경 전후 빌드 시간과 테스트 결과 비교도 함께 기록한다.
 
 ### 7단계 복구 수단
 

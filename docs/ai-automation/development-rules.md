@@ -11,7 +11,7 @@
 - 1부와 2부에는 특정 프로젝트의 이름, 모듈, 클래스를 적지 않는다.
 - 기준 문서이므로 사용자의 명시적 승인 후 변경한다(`plan.md` 7.1).
 - 인증 정보, 의존성 버전, 커밋, 빌드 명령, 기기 데이터는 `AGENTS.md`를 따른다.
-- 테스트 작성 방법은 `test-strategy.md`, 검사 기준값은 `quality-standards.md`를 따른다(둘 다 `plan.md` 1단계에서 작성).
+- 테스트 작성 방법은 `test-strategy.md`, 검사 기준값은 `quality-standards.md`를 따른다.
 
 ---
 
@@ -125,8 +125,10 @@
 | `core:domain` | `core:data`, `core:model` |
 | `core:data` | `core:database`, `core:model` |
 | `core:database` | `core:model` |
+| `core:testing` | `core:data`, `core:model` |
 | `core:designsystem`, `core:model`, `core:common` | 없음 |
 
+- `core:testing`은 테스트에서만 쓰는 모듈이다(1단계 5번 작업에서 만듦). 다른 모듈은 `testImplementation`으로만 추가하고 앱 코드에서 import하지 않는다. 넣는 것은 `test-strategy.md` 16절에 있다.
 - `feature`끼리 의존하지 않는다(ADR-0001, `AGENTS.md` 9절).
 - 표에 없는 모듈이 필요하면 이유를 제시하고 승인을 받아 표를 먼저 고친다. 모듈을 새로 만들거나 없앨 때도 승인을 받는다.
 - 빌드 파일의 모듈 의존은 표에 있는 것만 `implementation`으로 추가한다.
@@ -237,7 +239,7 @@ Detekt는 Composable 함수의 이름을 검사하지 않게 설정되어 있다
 
 | 절 | 규칙 | 다른 곳 |
 |---|---|---|
-| 2 | 사용하지 않는 코드 | `ListLiveData`, `Utils`, `InvalidMemoryException`을 쓰는 곳이 없음 |
+| 2 | 사용하지 않는 코드 | `ListLiveData`, `Utils`, `InvalidMemoryException`, `PersonRepository`의 `getPersonsName`과 `getPersonId`를 쓰는 곳이 없음. `IndiaryButton`은 미리보기에서만 씀 |
 | 2 | 주석 처리한 코드 | `IndiaryNavHost`, `IndiaryAppState`, `PersonCard` 등 |
 | 5 | 내부 상태는 `val` | `PersonMainViewModel`, `PersonDetailViewModel`, `MemoryMainViewModel`, `MemoryDetailViewModel`의 `private var` 5개 |
 | 6 | 본문에서 조회하지 않음 | `PersonMainRoute`, `MemoryMainRoute`, `MemoryDetailRoute`, `MemoryUpdateRoute`. `MemoryMainViewModel`은 `init`에서도 같은 목록을 불러옴 |
